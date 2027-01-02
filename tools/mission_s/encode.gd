@@ -2,8 +2,8 @@ extends SceneTree
 # Run with a Godot 3.x editor supporting S3TC compression in a scratch project.
 func _init():
     var names = ["Studio", "Studio1", "Studio2", "Studio3", "Studio4", "Contact", "Twill"]
-    if File.new().file_exists("res://AOMetalRough.png"):
-        names.append("AOMetalRough")
+    if "--surfaces-only" in OS.get_cmdline_args():
+        names = ["Contact", "Twill"]
     for name in names:
         var im = Image.new()
         if im.load("res://" + name + ".png") != OK or im.generate_mipmaps() != OK:
@@ -14,7 +14,7 @@ func _init():
             printerr("Missing S3TC encoder")
             quit(1)
             return
-        var expected = Image.FORMAT_DXT5 if name in ["Contact","AOMetalRough"] else Image.FORMAT_DXT1
+        var expected = Image.FORMAT_DXT5 if name == "Contact" else Image.FORMAT_DXT1
         if im.get_format() != expected or not im.has_mipmaps():
             printerr("Unexpected compressed format: ", name, " ", im.get_format())
             quit(1)

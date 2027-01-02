@@ -11,9 +11,10 @@
     "preview_bytes": 3000000
   },
   "baseline": {
-    "huayra": {"drawn_triangles": 319570, "without_mipmaps": 3, "outside_formats": 3},
-    "g63": {"drawn_triangles": 276680, "visible_instances": 48, "without_mipmaps": 3, "outside_formats": 3},
-    "fxxkevo": {"drawn_triangles": 263817, "without_mipmaps": 3, "outside_formats": 3},
-    "fxxkice": {"drawn_triangles": 264689, "without_mipmaps": 3, "outside_formats": 3}
+    "missionshq4": {"drawn_triangles": 408441},
+    "huayra": {"drawn_triangles": 319570},
+    "g63": {"drawn_triangles": 276680, "visible_instances": 48},
+    "fxxkevo": {"drawn_triangles": 263817},
+    "fxxkice": {"drawn_triangles": 264689}
   }
 }

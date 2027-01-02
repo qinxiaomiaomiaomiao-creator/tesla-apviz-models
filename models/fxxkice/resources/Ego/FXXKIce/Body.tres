@@ -1,11 +1,19 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=2]
+[gd_resource type="ShaderMaterial" load_steps=8 format=2]
 
 [ext_resource path="res://Ego/FXXKIce/Body.shader" type="Shader" id=1]
 [ext_resource path="res://Ego/FXXKIce/HQ/Studio.stex" type="StreamTexture" id=2]
 [ext_resource path="res://Ego/FXXKIce/HQ/Twill.stex" type="StreamTexture" id=3]
+[ext_resource path="res://Ego/FXXKIce/HQ/Studio1.stex" type="StreamTexture" id=4]
+[ext_resource path="res://Ego/FXXKIce/HQ/Studio2.stex" type="StreamTexture" id=5]
+[ext_resource path="res://Ego/FXXKIce/HQ/Studio3.stex" type="StreamTexture" id=6]
+[ext_resource path="res://Ego/FXXKIce/HQ/Studio4.stex" type="StreamTexture" id=7]
 
 [resource]
 resource_name = "Body"
 shader = ExtResource( 1 )
 shader_param/studio = ExtResource( 2 )
 shader_param/twill = ExtResource( 3 )
+shader_param/studio1 = ExtResource( 4 )
+shader_param/studio2 = ExtResource( 5 )
+shader_param/studio3 = ExtResource( 6 )
+shader_param/studio4 = ExtResource( 7 )

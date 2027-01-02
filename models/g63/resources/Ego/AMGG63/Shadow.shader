@@ -16,5 +16,5 @@ varying vec2 footprint;
 void vertex(){footprint=VERTEX.xz/vec2(6.2,3.6)+vec2(0.5);}
 void fragment(){
     ALBEDO=vec3(0.0);
-    ALPHA=texture(contact,footprint).r*mix(0.94,0.76,night_mix);
+    ALPHA=texture(contact,footprint).a*mix(0.94,0.76,night_mix);
 }

@@ -12,17 +12,19 @@ vec3 display_rgb(bool srgb, vec3 c) {
     return srgb ? sqrt(max(c,vec3(0.0))) : c;
 }
 uniform sampler2D studio;
+uniform sampler2D studio1;
+uniform sampler2D studio2;
+uniform sampler2D studio3;
+uniform sampler2D studio4;
 vec2 oct_uv(vec3 v) {
     vec2 p = v.xz / (abs(v.x)+abs(v.y)+abs(v.z));
     if (v.y<0.0) {
         p=(vec2(1.0)-abs(p.yx))*(step(vec2(0.0),p)*2.0-1.0);
     }
-    return p*(95.5/192.0)+vec2(0.5);
+    return p*(255.5/512.0)+vec2(0.5);
 }
-vec3 card(vec2 uv,float band) {
-    vec3 c=texture(studio,vec2(uv.x,(uv.y+band)*0.2)).rgb;
-    return 8.0*c*c;
-}
+// Independent mip chains prevent filtering across roughness bands.
+vec3 radiance(vec3 value) { return 8.0 * value * value; }
 float fifth(float x) {float x2=x*x;return x2*x2*x;}
 vec3 fresnel(vec3 f0,float c) {return f0+(vec3(1.0)-f0)*fifth(1.0-clamp(c,0.0,1.0));}
 // GGX distribution times Schlick-Smith visibility. The key has finite angular extent.
@@ -77,13 +79,16 @@ void fragment() {
     vec3 top;
     vec3 direct=vec3(0.0);
     float band=clamp((rough-0.08)/0.15,0.0,1.0)+clamp((rough-0.23)/0.21,0.0,1.0)+clamp((rough-0.44)/0.28,0.0,1.0);
-    diffuse_lux=vec3(0.105)+1.04*card(oct_uv(n),4.0);
-    top=mix(card(uv,0.0),card(uv,1.0),paint*0.15);
+    diffuse_lux=vec3(0.105)+1.04*radiance(texture(studio4,oct_uv(n),-2.0).rgb);
+    vec3 polished=radiance(texture(studio,uv,-2.0).rgb);
+    vec3 satin=radiance(texture(studio1,uv,-2.0).rgb);
+    top=mix(polished,satin,paint*0.15);
     float nh=clamp(dot(n,h),0.0,1.0);
     float vh=clamp(dot(v,h),0.0,1.0);
     direct=0.32*(fresnel(f0,vh)*ggx(nh,nl,nv,max(rough,0.29))*(1.0-fc)+coat*fresnel(vec3(0.041),vh)*ggx(nh,nl,nv,0.225));
-    float lo=min(floor(band),2.0);
-    env=mix(card(uv,lo),card(uv,lo+1.0),band-lo);
+    env=mix(polished,satin,min(band,1.0));
+    env=mix(env,radiance(texture(studio2,uv,-2.0).rgb),clamp(band-1.0,0.0,1.0));
+    env=mix(env,radiance(texture(studio3,uv,-2.0).rgb),max(band-2.0,0.0));
     vec3 diffuse=base*(1.0-metal)*(vec3(1.0)-fr)*(diffuse_lux+0.16*nl)*ao;
     vec3 spec=env*fr*(1.0-rough*0.69);
     float bright=smoothstep(0.025,0.46,base.g);

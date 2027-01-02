@@ -50,7 +50,30 @@ def integrate(n,rough,count=128):
         weight=1. if rough is None else z
         light+=studio(ray.astype('f'))*weight;w+=weight
     return light/w
-def surfaces(out):
+# Front and rear contact coordinates (Godot X, half track, contact half-width).
+FXX = ((1.3325, .84, .171), (-1.3325, .827, .207))
+AXLES = {
+    'g63': ((1.445, .825, .177), (-1.445, .825, .177)),
+    'huayra': ((1.3975, .8375, .161), (-1.3975, .813, .194)),
+    'fxxkevo': FXX,
+    'fxxkice': FXX,
+}
+
+
+def garage_contact(ident, width=1024, height=512):
+    """Evaluate the original axle-specific contact field at full resolution."""
+    z, x = np.mgrid[-1.8:1.8:complex(height), -3.1:3.1:complex(width)]
+    a = (.74 * np.exp(-((x / 2.174)**6 + (z / .922)**6)) +
+         .235 * np.exp(-((x / 2.331)**6 + (z / 1.128)**4)))
+    for center, track, radius in AXLES[ident]:
+        a += .98 * np.exp(-((x-center) / .242)**2 - ((abs(z)-track) / radius)**2)
+    a = np.minimum(1, a) * np.minimum(1, (3.1-abs(x))*5) * np.minimum(1, (1.8-abs(z))*5)
+    pixels = np.zeros((height, width, 4), dtype='uint8')
+    pixels[..., 3] = np.rint(255 * np.clip(a, 0, 1)).astype('uint8')
+    return pixels
+
+
+def surfaces(out,model):
     y,x=np.mgrid[-1.8:1.8:512j,-3.1:3.1:1024j]
     contact=.70*np.exp(-((x/2.28)**6+(y/.944)**6))+.27*np.exp(-((x/2.41)**6+(y/1.18)**4))
     for hub in [1.345,-1.405]:
@@ -58,6 +81,8 @@ def surfaces(out):
     # DXT5's alpha plane has more precision than its colour endpoints.
     rgba = np.zeros((*contact.shape, 4), dtype='uint8')
     rgba[...,3] = quantize(contact*np.clip((3.1-abs(x))*4,0,1)*np.clip((1.8-abs(y))*5,0,1))
+    if model != 'missionshq4':
+        rgba = garage_contact(model)
     Image.fromarray(rgba).save(out/'Contact.png')
     u,v=np.mgrid[0:128,0:128]/16.
     top=(np.floor(u)-np.floor(v))%4<2
@@ -83,9 +108,14 @@ if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    out = parser.parse_args().output
+    parser.add_argument('--model', choices=['missionshq4', *AXLES], default='missionshq4')
+    parser.add_argument('--surfaces-only', action='store_true', help='Reuse the same studio maps across cars')
+    args = parser.parse_args()
+    out = args.output
     out.mkdir(exist_ok=True, parents=True)
-    surfaces(out)
+    surfaces(out, args.model)
+    if args.surfaces_only:
+        raise SystemExit(0)
     with ProcessPoolExecutor(3) as pool:
         for i, pixels in enumerate(pool.map(render_band, range(5))):
             Image.fromarray(pixels).save(out / ('Studio' + (str(i) if i else '') + '.png'))

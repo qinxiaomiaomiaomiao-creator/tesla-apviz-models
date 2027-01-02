@@ -36,7 +36,6 @@ float ggx(float nh,float nl,float nv,float rough) {
     return nl*a*a*vis/max(0.00001,3.14159*d*d);
 }
 uniform sampler2D twill;
-uniform sampler2D ao_metal_rough;
 varying vec3 local_pos;
 varying vec3 fiber;
 void vertex() {
@@ -48,13 +47,9 @@ void fragment() {
     vec3 v=normalize((CAMERA_MATRIX*vec4(VIEW,0.0)).xyz);
     if(dot(v,n)<0.0){n=-n;}
     vec3 base=COLOR.rgb*COLOR.rgb;
-    // BC3 alpha stores AO. Fall back to vertex data near thin chart edges
-    // and on small parts where filtered material tags lose precision.
-    vec4 amr=texture(ao_metal_rough,UV2,-0.75);
-    float valid=step(0.92,amr.b)*(1.0-step(0.025,abs(amr.r-UV.x)))*(1.0-step(0.025,abs(amr.g-UV.y)));
-    float metal=clamp(mix(UV.x,amr.r,valid*0.125),0.0,1.0);
-    float rough=clamp(mix(UV.y,amr.g,valid),0.08,0.72);
-    float ao=mix(COLOR.a,amr.a,valid);
+    float metal=clamp(UV.x,0.0,1.0);
+    float rough=clamp(UV.y,0.08,0.72);
+    float ao=COLOR.a;
     float pearl=(1.0-step(0.012,abs(UV.x-0.218)))*step(0.53,base.g);
     base*=mix(vec3(1.0),vec3(1.032,1.0,0.965),pearl);
     float coat=pearl*1.0;

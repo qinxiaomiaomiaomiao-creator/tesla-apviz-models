@@ -1,71 +1,82 @@
-"""Isolated Mission S HQ5 LOD pilot for the Godot 3.2.2 GLES2 preview fixture."""
+"""Inspect full-resolution vehicle meshes. Optional UV2 data is written separately."""
 
 import argparse
-import ctypes as C
 import hashlib
 import json
-import os
-import shutil
 import struct
-import subprocess
-import tempfile
 from pathlib import Path
 
-import meshoptimizer as mo
 import numpy as np
 import zstandard as zstd
 
-HERE = Path(__file__).resolve().parent
-SUB = Path("Ego/MissionS")
-BUDGET = {
-    "Body": 22500,
-    "Body2": 22500,
-    "Body3": 14000,
-    "Wheel": 7900,
-    "Brake_F": 900,
-    "Brake_R": 900,
-    "DoorL": 3500,
-    "DoorR": 3500,
-    "Hood": 4900,
-    "Trunk": 2700,
-    "MirrorL": 800,
-    "MirrorR": 800,
-    "Body_Glass": 3500,
-    "WindowL": 900,
-    "WindowR": 900,
-    "Ground": 512,
+# Triangle counts of the full-resolution, single-surface opaque meshes.
+# Reject reduced inputs before creating an atlas.
+OPAQUE = {
+    "Body": 107060,
+    "Body2": 106928,
+    "Body3": 25169,
+    "Brake_F": 1590,
+    "Brake_R": 1590,
+    "DoorL": 13878,
+    "DoorR": 13878,
+    "Hood": 23720,
+    "MirrorL": 1272,
+    "MirrorR": 1272,
+    "Trunk": 12098,
+    "Wheel": 18164,
 }
-GLASS = {"Body_Glass", "WindowL", "WindowR"}
-OPAQUE = set(BUDGET) - GLASS - {"Ground"}
-# Explicit signature needed by the experimental 0.2.30a0 binding on arm64.
-mo.simplifier.lib.meshopt_simplifyWithAttributes.argtypes = [
-    C.c_void_p,
-    C.c_void_p,
-    C.c_size_t,
-    C.c_void_p,
-    C.c_size_t,
-    C.c_size_t,
-    C.c_void_p,
-    C.c_size_t,
-    C.c_void_p,
-    C.c_size_t,
-    C.c_void_p,
-    C.c_size_t,
-    C.c_float,
-    C.c_uint,
-    C.c_void_p,
-]
-mo.simplifier.lib.meshopt_simplifyWithAttributes.restype = C.c_size_t
+
+
+# Each profile uses its original mesh names, including separate front/rear
+# and left/right tires. Only parts shaded by the opaque body material receive UV2.
+def four_corner(body, doors, hood, trunk, mirror, brake, front, rear, rear_doors=None):
+    counts = {
+        "Body": body[0],
+        "Body2": body[1],
+        "Body3": body[2],
+        "DoorL": doors,
+        "DoorR": doors,
+        "Hood": hood,
+        "Trunk": trunk,
+        "MirrorL": mirror,
+        "MirrorR": mirror,
+        "FL": front,
+        "FR": front,
+        "RL": rear,
+        "RR": rear,
+    }
+    counts.update({"Brake" + code: brake for code in ("FL", "FR", "RL", "RR")})
+    if rear_doors:
+        counts.update({"RearDoorL": rear_doors, "RearDoorR": rear_doors})
+    return counts
+
+
+FXX = four_corner((59698, 31563, 47432), 11325, 8412, 11252, 1072, 1206, 17631, 17631)
+PROFILES = {
+    "missionshq4": ("MissionS", "MS_", OPAQUE),
+    "g63": (
+        "AMGG63",
+        "",
+        four_corner((54844, 45214, 35428), 6188, 2466, 9682, 1488, 1182, 24060, 24060, 4952),
+    ),
+    "huayra": (
+        "Huayra",
+        "",
+        four_corner((74156, 65206, 44782), 17798, 1576, 876, 2108, 656, 19346, 19364),
+    ),
+    "fxxkevo": ("FXXKEvo", "", FXX),
+    "fxxkice": ("FXXKIce", "", {**FXX, "Body": 60378, "Body3": 47624}),
+}
 
 
 def load(path):
     """Restricted RSCC decoder. Reads only the tested v3 stream layout."""
     if path.stat().st_size > 16_000_000:
-        raise ValueError("Unexpected HQ5 mesh size")
+        raise ValueError("Unexpected mesh size")
     b = path.read_bytes()
     kind, block, n = struct.unpack_from("<3I", b, 4)
     if not (b[:4] == b[-4:] == b"RSCC" and kind == 2 and block == 4096 and 0 < n < 16_000_000):
-        raise ValueError("Not a supported HQ5 mesh: " + str(path))
+        raise ValueError("Not a supported mesh: " + str(path))
     count = n // block + 1
     lengths = struct.unpack_from(f"<{count}I", b, 16)
     cursor = 16 + 4 * count
@@ -139,199 +150,81 @@ def shape_stats(v):
     }
 
 
-def simplify(name, v):
-    idx = v[8].ravel()
-    out = np.empty_like(idx)
-    info = np.zeros(1, "f")
-    weights = (
-        [0.018 if name == "Wheel" else 0.024] * 3
-        + [0.05] * 3
-        + [0.008 if name == "Wheel" else 0.025]
-    )
-    if 4 in v:
-        weights += [0.20, 0.20]
-    packed = np.ascontiguousarray(np.column_stack([v[i] for i in [1, 3, 4] if i in v]), "f")
-    # Prioritize the reflective spoke faces, polished rim and center crest.
-    lock = None
-    if name == "Wheel":
-        red = v[3][:, 0]
-        lock = ((red > 0.8) | ((red > 0.65) & (v[0][:, 2] >= 0.13))).astype("B")
-    n = mo.simplify_with_attributes(
-        out,
-        idx,
-        np.ascontiguousarray(v[0]),
-        packed,
-        np.array(weights, "f"),
-        target_index_count=BUDGET[name] * 3,
-        target_error=0.01,
-        options=mo.SIMPLIFY_ERROR_ABSOLUTE,
-        result_error=info,
-        vertex_lock=lock,
-    )
-    if not n or n % 3:
-        raise ValueError("Bad simplification: " + name)
-    used, ix = np.unique(out[:n], return_inverse=True)
-    small = {k: t[used] for k, t in v.items() if k != 8}
-    small[8] = ix.astype("I").reshape(-1, 3)
-    return small, float(info[0])
-
-
-def pack(folder, arrays, godot):
-    with tempfile.TemporaryDirectory(dir=folder.parent) as temp:
-        tmp = Path(temp)
-        shutil.copyfile(HERE / "pack.gd", tmp / "pack.gd")
-        (tmp / "project.godot").write_text(
-            'config_version=4\n[application]\nconfig/name="HQ5 local pilot"\n'
-        )
-        spec = {}
-        for name, v in arrays.items():
-            nv = len(v[0])
-            if not (0 < nv <= 65535 and v[8].max() < nv):
-                raise ValueError("Bad topology")
-            spec[name] = {"keys": sorted(v)}
-            with (tmp / (name + ".bin")).open("wb") as f:
-                for key in sorted(v):
-                    a = v[key]
-                    if not np.isfinite(a).all():
-                        raise ValueError("Nonfinite data")
-                    if key == 8:
-                        a = a.ravel()
-                    elif len(a) != nv:
-                        raise ValueError("Mismatched attribute")
-                    payload = a.astype("<i4" if key == 8 else "<f4").tobytes()
-                    tag = {0: 25, 1: 25, 3: 26, 4: 24, 5: 24, 8: 21}[key]
-                    f.write(struct.pack("<III", len(payload) + 8, tag, len(a)) + payload)
-        (tmp / "spec.json").write_text(json.dumps(spec))
-        proc = subprocess.run(
-            [
-                str(godot.resolve()),
-                "--path",
-                temp,
-                "--video-driver",
-                "GLES3",
-                "--audio-driver",
-                "Dummy",
-                "--no-window",
-                "-s",
-                "pack.gd",
-            ],
-            check=False,
-            cwd=tmp,
-            env=dict(os.environ, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8"),
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            timeout=80,
-        )
-        print(proc.stdout[-1000:])
-        if proc.returncode or "PACK_OK" not in proc.stdout or "ERROR:" in proc.stdout:
-            raise RuntimeError("Godot mesh pack failed")
-        for name in arrays:
-            shutil.copyfile(
-                tmp / (name + ".mesh"), folder / SUB / "Meshes" / ("MS_" + name + ".mesh")
-            )
-
-
-def build():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--source",
-        type=Path,
-        required=True,
-        help="Full-resolution Mission S HQ5 resources directory",
-    )
-    parser.add_argument("--out", type=Path, required=True, help="A new folder outside the source")
-    parser.add_argument(
-        "--godot", type=Path, required=True, help="Path to desktop Godot 3.2.2 editor binary"
-    )
-    parser.add_argument(
-        "--bake",
-        action="store_true",
-        help="Create UV2 and transfer high-density ambient occlusion and material fields",
-    )
-    opts = parser.parse_args()
-    dest = opts.out.resolve()
-    src = opts.source.resolve()
-    if dest.is_relative_to(src) or src.is_relative_to(dest) or dest.exists():
-        raise ValueError("Choose a new empty output outside the source")
-    if not (src / SUB / "MS_Body.shader").is_file():
-        raise ValueError("Expected HQ5 resources")
-    if not opts.godot.is_file():
-        raise ValueError("Expected path to a Godot 3.2.2 executable")
-    if any(p.is_symlink() for p in src.rglob("*")):
-        raise ValueError("Refusing symbolic links in resources")
-    if (src / SUB / "HQ/AOMetalRough.stex").exists():
-        raise ValueError("Source already has an AO atlas")
-    before = {}
-    after = {}
-    report = {"meshes": {}}
-    original = {}
-    reduced = {}
-    for path in sorted((src / SUB / "Meshes").glob("*.mesh")):
-        if not path.name.startswith("MS_"):
-            raise ValueError("Unknown HQ5 mesh name: " + path.name)
-        name = path.stem[3:]
-        items = list(load(path))
-        if not items:
-            raise ValueError("Missing surfaces: " + path.name)
-        before[name] = after[name] = sum(len(v[8]) for v in items)
-        if name not in BUDGET:
-            continue
-        if len(items) != 1:
-            raise ValueError("Refusing multi-surface mesh: " + name)
-        v = original[name] = items[0]
-        if 3 not in v or (name != "Ground" and 4 not in v):
-            raise ValueError("Expected vertex color and material attributes: " + name)
-        if len(v[8]) <= BUDGET[name]:
-            raise ValueError("Expected full-resolution source mesh: " + name)
-        w, err = simplify(name, v)
-        reduced[name] = w
-        after[name] = len(w[8])
-        report["meshes"][name] = {
-            "source": shape_stats(v),
-            "simplified": shape_stats(w),
-            "meshopt_attribute_error": round(err, 7),
-            "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        }
-        print(name, before[name], "->", after[name], round(err, 6), flush=True)
-    if set(original) != set(BUDGET):
-        raise ValueError("Missing a required mesh")
-
-    def weighted(d):
-        return sum(n * {"Wheel": 4, "Brake_F": 2, "Brake_R": 2}.get(k, 1) for k, n in d.items())
-
-    report["all_mesh_variants"] = {"before": weighted(before), "after": weighted(after)}
-    report["simplified_subtotal"] = {
-        "before": weighted({k: before[k] for k in BUDGET}),
-        "after": weighted({k: after[k] for k in BUDGET}),
+def inventory(src):
+    return {
+        p.relative_to(src).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(src.rglob("*"))
+        if p.is_file()
     }
-    report["unchanged_signals_and_placeholder"] = {
-        k: v for k, v in before.items() if k not in BUDGET
+
+
+def run(src, out, bake_uv2, size=1024):
+    src, out = src.resolve(), out.resolve()
+    if out.exists() or out.is_relative_to(src) or src.is_relative_to(out):
+        raise ValueError("Choose a new output directory outside the source")
+    matches = [
+        key for key, (slug, _, _) in PROFILES.items() if (src / "Ego" / slug / "Meshes").is_dir()
+    ]
+    if len(matches) != 1:
+        raise ValueError("Expected one supported vehicle resource tree")
+    model = matches[0]
+    slug, prefix, expected = PROFILES[model]
+    root = src / "Ego" / slug / "Meshes"
+    if not root.is_dir() or any(p.is_symlink() for p in src.rglob("*")):
+        raise ValueError("Expected the original resources without symlinks")
+    before = inventory(src)
+    meshes = {}
+    originals = {}
+    for path in sorted(root.glob("*.mesh")):
+        surfaces = list(load(path))
+        if not surfaces:
+            raise ValueError("No triangle surfaces in " + str(path))
+        meshes[path.name] = [shape_stats(v) for v in surfaces]
+        name = path.stem.removeprefix(prefix)
+        if name in expected:
+            if len(surfaces) != 1 or 3 not in surfaces[0] or 4 not in surfaces[0]:
+                raise ValueError("Unexpected opaque mesh format: " + name)
+            if len(surfaces[0][8]) != expected[name]:
+                raise ValueError("Expected original triangle count for " + name)
+            originals[name] = surfaces[0]
+    if set(originals) != set(expected):
+        raise ValueError("Full-resolution source missing an opaque mesh")
+    report = {
+        "source_sha256": before,
+        "meshes": meshes,
+        "stored_triangles": sum(s["triangles"] for group in meshes.values() for s in group),
+        "opaque_triangles": sum(expected.values()),
+        "model": model,
     }
-    print(
-        "All variants, includes hidden signals (not a frame count):",
-        report["all_mesh_variants"],
-        flush=True,
-    )
-    dest.mkdir(parents=True, exist_ok=False)
-    folder = dest / "resources"
-    shutil.copytree(src, folder)
-    if opts.bake:
+    out.mkdir(parents=True)
+    if bake_uv2:
         import bake
 
-        report["atlas"] = bake.build(
-            folder / SUB,
-            {k: original[k] for k in sorted(OPAQUE)},
-            reduced,
-            dest / "AOMetalRough.png",
-        )
-        for k in OPAQUE:
-            report["meshes"][k]["with_uv2"] = shape_stats(reduced[k])
-    pack(folder, reduced, opts.godot)
-    report["resources_bytes"] = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
-    print("Resources bytes:", report["resources_bytes"])
-    (dest / "stats.json").write_text(json.dumps(report, indent=2) + "\n")
+        report["uv2"] = bake.build(originals, out, size=size, prefix=prefix)
+    if before != inventory(src):
+        raise RuntimeError("Source changed while processing")
+    report["source_unchanged"] = True
+    (out / "stats.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(
+        "Verified original inputs:",
+        len(meshes),
+        "meshes,",
+        report["stored_triangles"],
+        "stored triangles",
+    )
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source", type=Path, required=True, help="Original vehicle resources folder"
+    )
+    parser.add_argument("--out", type=Path, required=True, help="New path outside the source")
+    parser.add_argument(
+        "--bake", action="store_true", help="Write a detached UV2 prototype and texture"
+    )
+    parser.add_argument(
+        "--size", type=int, choices=[1024, 2048], default=1024, help="UV2 texture dimensions"
+    )
+    opts = parser.parse_args()
+    run(opts.source, opts.out, opts.bake, opts.size)

@@ -1,30 +1,20 @@
-"""Bake high-density HQ5 vertex AO and material fields to a second UV chart.
-
-A geometric projection resamples the high-density source in each UV footprint.
-No new lighting, geometry or ambient occlusion is synthesized. Keep the original
-vertex fields as fallback for charts too small to resolve uniquely at 1024 px.
-"""
-
-import re
-import struct
-from io import BytesIO
+"""Create offline UV2 sidecars and a material atlas for unmodified vehicle triangles."""
 
 import numpy as np
 import xatlas
 from PIL import Image
 from scipy.ndimage import distance_transform_edt
-from scipy.spatial import cKDTree
 
-SZ = 1024
+MAX_VERTICES = 65535
 
 
-def rasterize(uv, f):
+def rasterize(uv, f, size_px):
     """Yield normalized barycentrics at texel centers for each triangle interior."""
-    corners = uv[f] * SZ - 0.5
+    corners = uv[f] * size_px - 0.5
     for start in range(0, len(f), 512):
         tri = corners[start : start + 512]
         lo = np.maximum(0, np.ceil(tri.min(axis=1)).astype("i"))
-        hi = np.minimum(SZ - 1, np.floor(tri.max(axis=1)).astype("i"))
+        hi = np.minimum(size_px - 1, np.floor(tri.max(axis=1)).astype("i"))
         size = np.maximum(0, hi - lo + 1)
         count = size.prod(axis=1)
         row = np.repeat(np.arange(len(tri)), count)
@@ -46,161 +36,229 @@ def rasterize(uv, f):
             yield xy[ok], row[ok] + start, w[ok].astype("f")
 
 
-def metrics(v):
-    # Avoid crossing thin shells and material seams during projection.
-    return np.column_stack([v[0], v[1] * 0.022, v[3][:, :3] * 0.10, v[4] * 0.22]).astype("f")
+def chunks(faces, first=0):
+    """Split only the UV2 representation, always on full triangle boundaries."""
+    used, local = np.unique(faces, return_inverse=True)
+    if len(used) <= MAX_VERTICES:
+        yield first, used, local.reshape(-1, 3).astype("<u2")
+        return
+    mid = len(faces) // 2
+    yield from chunks(faces[:mid], first)
+    yield from chunks(faces[mid:], first + mid)
 
 
-def interpolator(v):
-    feature = metrics(v)
-    f = v[8]
-    vertices = f.ravel()
-    order = np.argsort(vertices, kind="stable")
-    counts = np.bincount(vertices, minlength=len(feature))
-    used = np.flatnonzero(counts)
-    tree = cKDTree(feature[used])
-    begins = np.cumsum(counts) - counts
-    values = np.column_stack([v[3][:, 3], v[4]])
-
-    def project(q):
-        # Use the closest attribute-compatible vertex, then test all incident faces.
-        _, near = tree.query(q, workers=2)
-        near = used[near]
-        k = counts[near]
-        if not np.all(k):
-            raise ValueError("Unreferenced HQ5 source vertex")
-        start = np.cumsum(k) - k
-        ids = np.repeat(np.arange(len(near)), k)
-        row = begins[near][ids] + np.arange(len(ids)) - start[ids]
-        face = f[order[row] // 3]
-        a, b, c = np.moveaxis(feature[face], 1, 0)
-        e1 = b - a
-        e2 = c - a
-        d = q[ids] - a
-
-        def dot(a, b):
-            return np.einsum("ij,ij->i", a, b)
-
-        g, h, i = dot(e1, e1), dot(e1, e2), dot(e2, e2)
-        j, l = dot(d, e1), dot(d, e2)
-        det = g * i - h * h
-        det = np.where(det > 1.0e-22, det, np.inf)
-        u = (i * j - h * l) / det
-        w = (g * l - h * j) / det
-        weights = np.maximum(np.column_stack([1 - u - w, u, w]), 0)
-        weights /= weights.sum(axis=1, keepdims=True)
-        rem = d - e1 * weights[:, 1, None] - e2 * weights[:, 2, None]
-        errors = dot(rem, rem)
-        best = np.minimum.reduceat(errors, start)
-        winners = np.flatnonzero(errors == best[ids])
-        first = winners[np.r_[True, np.diff(ids[winners]) != 0]]
-        val = np.einsum("ij,ijk->ik", weights[first], values[face[first]])
-        return val, best
-
-    return project
+def save_chunks(out, name, remap, faces, uv, source_faces):
+    if not np.array_equal(remap[faces], source_faces):
+        raise ValueError("UV unwrap changed triangle order or winding in " + name)
+    parts = []
+    for i, (first, used, indices) in enumerate(chunks(faces)):
+        path = out / f"{name}.{i}.npz"
+        np.savez_compressed(
+            path,
+            indices=indices,
+            uv2=uv[used].astype("<f4"),
+            source_vertex=remap[used].astype("<u2"),
+        )
+        with np.load(path, allow_pickle=False) as saved:
+            idx = saved["indices"]
+            vertex = saved["source_vertex"]
+            if not (len(vertex) <= MAX_VERTICES and idx.max() < len(vertex)):
+                raise ValueError("UV2 chunk exceeds 16-bit bounds")
+            if not np.array_equal(vertex[idx], source_faces[first : first + len(idx)]):
+                raise ValueError("UV2 source remap mismatch")
+            if not np.array_equal(saved["uv2"][idx], uv[faces[first : first + len(idx)]]):
+                raise ValueError("UV2 coordinates changed during serialization")
+        parts.append(
+            {
+                "file": path.name,
+                "first_triangle": first,
+                "triangles": len(indices),
+                "vertices": len(used),
+            }
+        )
+    if sum(item["triangles"] for item in parts) != len(source_faces):
+        raise ValueError("Missing triangles after UV2 partitioning")
+    return parts
 
 
-def stream_texture(data, path, png):
-    raw = BytesIO()
-    Image.fromarray(data).save(raw, format="PNG", compress_level=7)
-    png.write_bytes(raw.getvalue())
-    packed = b"PNG " + raw.getvalue()
-    # StreamTexture v3: linear data, no repeat or sRGB conversion, one lossless level.
-    path.write_bytes(struct.pack("<4s6I", b"GDST", SZ, SZ, 4, 1 << 20, 1, len(packed)) + packed)
+def bilinear(pixels, coords):
+    """Linear base-level sampling with clamp-to-edge, without color conversion."""
+    size = len(pixels)
+    p = np.clip(coords * size - 0.5, 0, size - 1)
+    x, y = np.floor(p).astype("i").T
+    dx, dy = (p - np.floor(p)).T[:, :, None]
+    x1 = np.minimum(x + 1, size - 1)
+    y1 = np.minimum(y + 1, size - 1)
+    return (
+        (pixels[y, x] * (1 - dx) + pixels[y, x1] * dx) * (1 - dy)
+        + (pixels[y1, x] * (1 - dx) + pixels[y1, x1] * dx) * dy
+    ) / 255.0
 
 
-def bind(folder):
-    shader = folder / "MS_Body.shader"
-    material = folder / "MS_Body.tres"
-    s = shader.read_text()
-    key = "    float metal=clamp(UV.x,0.0,1.0);\n    float rough=clamp(UV.y,0.08,0.72);\n    float ao=COLOR.a;"
-    if s.count(key) != 1 or s.count("uniform sampler2D twill;") != 1:
-        raise ValueError("Unexpected HQ5 body shader")
-    s = s.replace(
-        "uniform sampler2D twill;", "uniform sampler2D twill;\nuniform sampler2D ao_metal_rough;"
-    )
-    s = s.replace(
-        key,
-        """    // BC3 alpha stores AO. Fall back to vertex data near thin chart edges
-    // and on small parts where filtered material tags lose precision.
-    vec4 amr=texture(ao_metal_rough,UV2,-0.75);
-    float valid=step(0.92,amr.b)*(1.0-step(0.025,abs(amr.r-UV.x)))*(1.0-step(0.025,abs(amr.g-UV.y)));
-    float metal=clamp(mix(UV.x,amr.r,valid*0.125),0.0,1.0);
-    float rough=clamp(mix(UV.y,amr.g,valid),0.08,0.72);
-    float ao=mix(COLOR.a,amr.a,valid);""",
-    )
-    s = s.replace("abs(metal-", "abs(UV.x-")
-    base = material.read_text()
-    ids = re.findall(r"^\[ext_resource [^\n]*\bid=(\d+)\]", base, re.MULTILINE)
-    if (
-        not ids
-        or base.count("[resource]") != 1
-        or base.count("load_steps=") != 1
-        or "ao_metal_rough" in base
+def test_samples(pixels, uv, face_uv, v):
+    # Probe vertices, edge midpoints and centroids. These finite samples do not
+    # prove that every interior point or a compressed mip chain is accurate.
+    corners = uv[face_uv]
+    expected = np.column_stack([v[4], v[3][:, 3]])[v[8]]
+    errors = np.zeros((len(corners), 3), "f")
+    valid = np.ones(len(corners), bool)
+    for weights in (
+        (1, 0, 0),
+        (0, 1, 0),
+        (0, 0, 1),
+        (0.5, 0.5, 0),
+        (0.5, 0, 0.5),
+        (0, 0.5, 0.5),
+        (1 / 3, 1 / 3, 1 / 3),
     ):
-        raise ValueError("Unexpected HQ5 body material")
-    rid = 1 + max(map(int, ids))
-    text = re.sub(r"load_steps=(\d+)", lambda m: "load_steps=" + str(1 + int(m[1])), base)
-    text = text.replace(
-        "[resource]",
-        f'[ext_resource path="res://Ego/MissionS/HQ/AOMetalRough.stex" type="StreamTexture" id={rid}]\n\n[resource]',
-    )
-    material.write_text(text.rstrip() + f"\nshader_param/ao_metal_rough = ExtResource( {rid} )\n")
-    shader.write_text(s)
+        weights = np.asarray(weights, "f")
+        coords = np.einsum("ijk,j->ik", corners, weights)
+        sample = bilinear(pixels, coords)
+        ref = np.einsum("ijk,j->ik", expected, weights)
+        errors = np.maximum(errors, abs(sample[:, [0, 1, 3]] - ref))
+        valid &= sample[:, 2] > 0.92
+    valid &= (errors[:, 0] < 0.004) & (errors[:, 1] < 0.004) & (errors[:, 2] < 0.02)
+    return valid, errors
 
 
-def build(folder, original, reduced, png):
+def reserve_ramps(pixels, tags):
+    """For unresolved constant-material facets, encode AO as a one-dimensional lookup."""
+    slots = len(pixels) // 256
+    for i, tag in enumerate(tags):
+        y = len(pixels) - 4 * (i // slots + 1)
+        x = (i % slots) * 256
+        pixels[y : y + 4, x : x + 256, :2] = np.rint(tag * 255).astype("u1")
+        pixels[y : y + 4, x : x + 256, 2] = 255
+        pixels[y : y + 4, x : x + 256, 3] = np.arange(256, dtype="u1")
+
+
+def supplement(v, remap, faces, uv, missing, tags, size):
+    """Use one row per metallic/roughness pair. Do not merge source vertices."""
+    rows = {tuple(x): i for i, x in enumerate(tags)}
+    varying = np.any(np.ptp(v[4][v[8]], axis=1) > 1.0e-6, axis=1)
+    use = missing & ~varying
+    selected, local = np.unique(v[8][use], return_inverse=True)
+    tag = np.array([rows[tuple(x)] for x in v[4][selected]], dtype="i")
+    x = (tag % (size // 256)) * 256 + v[3][selected, 3] * 255 + 0.5
+    y = size - 4 * (tag // (size // 256) + 1) + 1.5
+    extra = np.column_stack([x, y]).astype("f") / size
+    faces = faces.copy()
+    faces[use] = local.reshape(-1, 3) + len(uv)
+    remap = np.concatenate([remap, selected])
+    uv = np.vstack([uv, extra])
+    # If a mixed-material triangle lacks a reliable chart leave it in vertex mode.
+    fallback = missing & varying
+    if np.any(fallback):
+        ids = v[8][fallback].ravel()
+        faces[fallback] = np.arange(len(ids)).reshape(-1, 3) + len(uv)
+        uv = np.vstack([uv, np.zeros((len(ids), 2), "f")])
+        remap = np.concatenate([remap, ids])
+    used, indices = np.unique(faces, return_inverse=True)
+    return remap[used], indices.reshape(-1, 3).astype("I"), uv[used], int(use.sum())
+
+
+def build(original, out, size=1024, prefix="MS_"):
     atlas = xatlas.Atlas()
-    for name in original:
-        v = reduced[name]
+    for v in original.values():
         atlas.add_mesh(v[0], v[8], v[1])
     opts = xatlas.PackOptions()
-    opts.resolution = SZ
+    opts.resolution = size
     opts.padding = 3
     atlas.generate(pack_options=opts)
     if atlas.atlas_count != 1:
         raise ValueError("Atlas overflow")
-    image = np.zeros((SZ, SZ, 4), "f")
-    report = {"charts": atlas.chart_count, "width": SZ, "height": SZ, "parts": {}}
-    for i, name in enumerate(original):
-        v = reduced[name]
+    tags = np.unique(np.vstack([v[4] for v in original.values()]), axis=0)
+    reserved = 4 * ((len(tags) + size // 256 - 1) // (size // 256)) + 4 if size == 2048 else 0
+    if reserved >= size:
+        raise ValueError("Too many unique material tags")
+    report = {
+        "width": size,
+        "height": size,
+        "charts": atlas.chart_count,
+        "reserved_rows": reserved,
+        "meshes": {},
+    }
+    rgba = np.zeros((size, size, 4), "f")
+    geometry = {}
+    for i, (name, v) in enumerate(original.items()):
         remap, faces, uv = atlas[i]
         if not np.isfinite(uv).all() or uv.min() < 0 or uv.max() > 1:
-            raise ValueError("Invalid UV2 coordinates")
+            raise ValueError("Invalid atlas coordinates")
         if not np.array_equal(remap[faces], v[8]):
-            raise ValueError("xatlas changed topology")
-        w = {key: t[remap] for key, t in v.items() if key != 8}
-        w[5] = uv
-        w[8] = faces
-        reduced[name] = w
-        interpolate = interpolator(original[name])
-        feature = metrics(w)
-        hits = 0
-        near_count = 0
-        for xy, i_face, bary in rasterize(uv, faces):
-            ids = faces[i_face]
-            q = np.einsum("ij,ijk->ik", bary, feature[ids])
-            val, error = interpolate(q)
+            raise ValueError("Source topology mismatch")
+        uv[:, 1] *= (size - reserved) / size
+        fields = np.column_stack([v[4], np.ones(len(v[0]), "f"), v[3][:, 3]])
+        covered = np.zeros(len(faces), bool)
+        for xy, face, bary in rasterize(uv, faces, size):
             x, y = xy.T
-            image[y, x, :3] = val
-            image[y, x, 3] = error < 0.006**2
-            hits += len(x)
-            near_count += int((error < 0.006**2).sum())
-        report["parts"][name] = {"samples": hits, "valid_projection": near_count}
-        print("Baked", name, hits, near_count, flush=True)
-    mask = image[:, :, 3] > 0.5
-    report["valid_texels"] = int(mask.sum())
+            rgba[y, x] = np.einsum("ij,ijk->ik", bary, fields[v[8][face]])
+            covered[face] = True
+        xyz = v[0][v[8]]
+        area = np.linalg.norm(np.cross(xyz[:, 1] - xyz[:, 0], xyz[:, 2] - xyz[:, 0]), axis=1) * 0.5
+        report["meshes"][name] = {
+            "area": float(area.sum()),
+            "area_without_texel_center": float(area[~covered].sum()),
+            "original_vertices": len(v[0]),
+            "unwrapped_vertices": len(remap),
+            "triangles": len(faces),
+            "triangles_without_texel_center": int((~covered).sum()),
+        }
+        geometry[name] = (remap, faces, uv, covered)
+    mask = rgba[:, :, 2] > 0.5
     if not mask.any():
-        raise ValueError("No valid source projection for UV2 atlas")
-    dist, indices = distance_transform_edt(~mask, return_indices=True)
-    extended = image[tuple(indices)]
-    extended[dist > 1.5, 3] = 0
-    # Disallow sampling the origin, reserved by xatlas for unmappable faces.
-    extended[:2, :2, 3] = 0
-    out = folder / "HQ/AOMetalRough.stex"
-    # BC3 retains AO on its independent alpha plane.
-    pixels = np.clip(np.rint(255 * extended[:, :, [1, 2, 3, 0]]), 0, 255).astype("u1")
-    stream_texture(pixels, out, png)
-    bind(folder)
-    report["stex_bytes"] = out.stat().st_size
+        raise ValueError("No valid UV2 samples")
+    report["valid_texels_before_padding"] = int(mask.sum())
+    distance, nearest = distance_transform_edt(~mask, return_indices=True)
+    extended = rgba[tuple(nearest)]
+    extended[distance > 1.5, 2] = 0
+    extended[:2, :2, 2] = 0
+    pixels = np.clip(np.rint(255 * extended), 0, 255).astype("u1")
+    del distance, nearest, extended, rgba
+    if reserved:
+        reserve_ramps(pixels, tags)
+    path = out / "AOMetalRough.png"
+    Image.fromarray(pixels).save(path, compress_level=7)
+    with Image.open(path) as texture:
+        actual = np.asarray(texture)
+        if texture.size != (size, size) or not np.array_equal(actual, pixels):
+            raise ValueError("Unexpected material texture readback")
+    for name, v in original.items():
+        remap, faces, uv, covered = geometry[name]
+        direct, errors = test_samples(actual, uv, faces, v)
+        direct &= covered
+        ramp = 0
+        if reserved:
+            remap, faces, uv, ramp = supplement(v, remap, faces, uv, ~direct, tags, size)
+        parts = save_chunks(out, prefix + name, remap, faces, uv, v[8])
+        ok, errors = test_samples(actual, uv, faces, v)
+        if not reserved:
+            ok &= covered
+        report["meshes"][name].update(
+            {
+                "uv2_vertices": len(remap),
+                "chunks": parts,
+                "direct_pass": int(direct.sum()),
+                "ramp_triangles": ramp,
+                "samples_per_triangle": 7,
+                "sampled_pass": int(ok.sum()),
+                "sampled_failure": int((~ok).sum()),
+                "max_error_metal_rough_ao_passed": errors[ok].max(axis=0).tolist()
+                if ok.any()
+                else [],
+            }
+        )
+        print(
+            name,
+            len(faces),
+            "triangles,",
+            int(direct.sum()),
+            "direct,",
+            ramp,
+            "AO ramp,",
+            int((~ok).sum()),
+            "unresolved,",
+            len(parts),
+            "chunks",
+            flush=True,
+        )
     return report
