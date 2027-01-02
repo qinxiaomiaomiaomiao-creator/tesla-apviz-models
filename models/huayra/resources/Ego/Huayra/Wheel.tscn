@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Ego/Huayra/Body.tres" type="Material" id=1]
+[ext_resource path="res://Ego/Huayra/Axle.gd" type="Script" id=2]
+[ext_resource path="res://Ego/Huayra/Meshes/FL.mesh" type="ArrayMesh" id=3]
+[ext_resource path="res://Ego/Huayra/Meshes/FR.mesh" type="ArrayMesh" id=4]
+[ext_resource path="res://Ego/Huayra/Meshes/RL.mesh" type="ArrayMesh" id=5]
+[ext_resource path="res://Ego/Huayra/Meshes/RR.mesh" type="ArrayMesh" id=6]
+
+[node name="Spatial" type="Spatial"]
+script = ExtResource( 2 )
+
+[node name="LF" type="MeshInstance" parent="."]
+visible = false
+mesh = ExtResource( 3 )
+material/0 = ExtResource( 1 )
+
+[node name="RF" type="MeshInstance" parent="."]
+visible = false
+mesh = ExtResource( 4 )
+material/0 = ExtResource( 1 )
+
+[node name="LR" type="MeshInstance" parent="."]
+visible = false
+mesh = ExtResource( 5 )
+material/0 = ExtResource( 1 )
+
+[node name="RR" type="MeshInstance" parent="."]
+visible = false
+mesh = ExtResource( 6 )
+material/0 = ExtResource( 1 )

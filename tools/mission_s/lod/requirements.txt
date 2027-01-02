@@ -1,0 +1,6 @@
+meshoptimizer==0.2.30a0
+numpy==2.6.0
+pillow==13.1.0
+scipy==1.18.1
+xatlas==0.0.11
+zstandard==0.26.0

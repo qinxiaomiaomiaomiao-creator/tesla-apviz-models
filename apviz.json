@@ -1,0 +1,2915 @@
+{
+ "format": 1,
+ "models": [
+  {
+   "id": "missionshq4",
+   "name": "Mission S HQ 5 · 珍珠白",
+   "version": "0.4",
+   "author": "BIGGOD",
+   "description": "珍珠白车身、五孔银灰轮圈、红色卡钳和暖棕双色内饰。纯模型，仅完成桌面离线验证。",
+   "changes": "轻量化车身与轮组，新增 UV2 材质图、五档独立环境反射和高分辨率接地阴影。仅桌面 GLES2 验证，未经实车测试。",
+   "requires": {
+    "cars": [
+     "MODEL_3"
+    ],
+    "base_sha256": [
+     "untested"
+    ]
+   },
+   "root": "models/missionshq4/resources",
+   "pictures": "models/missionshq4/preview",
+   "files": [
+    {
+     "path": "Ego/3/Model_3.tscn",
+     "size": 45485,
+     "sha256": "13f036b98c03256987c1c873eec0fcc24aa06babb6b7745eda1dcfaeb83f7e16"
+    },
+    {
+     "path": "Ego/MissionS/HQ/AOMetalRough.stex",
+     "size": 1398148,
+     "sha256": "2f23c9110f3973a5d6707920919df5f8f6360761514e8e354155e0f6c9170f95"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Contact.stex",
+     "size": 699108,
+     "sha256": "56f1ac47a8a0543a976afa460ac7f6da122524eef0103c66cb56cd98b415c66f"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Studio.stex",
+     "size": 174796,
+     "sha256": "50ff44488858149df44da97d2e644fc966c9219ff47f54e284c18d77b4de7637"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Studio1.stex",
+     "size": 174796,
+     "sha256": "bf029a8169ef3426c703559f25ffd4b818d2b1820e401de15fe25fb8f3cdb898"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Studio2.stex",
+     "size": 174796,
+     "sha256": "8208386e09179d16273441d7d54e3ca15f7018ec5f3ea98679b04979a8a76451"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Studio3.stex",
+     "size": 174796,
+     "sha256": "47089103e7bfc2e0fa87e6b888f751f94ff69aa6a9f9361f6c1714cc79f4fbc1"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Studio4.stex",
+     "size": 174796,
+     "sha256": "01442249b5ba1588c11c5941b91cc1a2355a6f31a3744f742a57459c6ef7fb8f"
+    },
+    {
+     "path": "Ego/MissionS/HQ/Twill.stex",
+     "size": 10956,
+     "sha256": "e043b3f515a118e74947c366934a76e8d2a06a62282ad893d0af5910bcdf7181"
+    },
+    {
+     "path": "Ego/MissionS/MS_Beam.material",
+     "size": 603,
+     "sha256": "d80697a3d54c5d4c8bf790d075bfcb458c7e5857c721778df30f88a65ebd83b8"
+    },
+    {
+     "path": "Ego/MissionS/MS_Body.shader",
+     "size": 5820,
+     "sha256": "a8c8aceae2604b65fd8f59f81da0bab4b16fc6a0a84a86739e147b637f188460"
+    },
+    {
+     "path": "Ego/MissionS/MS_Body.tres",
+     "size": 1065,
+     "sha256": "26b09ee7147db5dbb1c505bbedd39d8dac37deffdbfa34e15b0e4af478c23e19"
+    },
+    {
+     "path": "Ego/MissionS/MS_Brakes_F.tscn",
+     "size": 338,
+     "sha256": "4a236d343d0b80b2e5156ce299154d3658c73fd229d71aaa588c3be905449ae2"
+    },
+    {
+     "path": "Ego/MissionS/MS_Brakes_R.tscn",
+     "size": 338,
+     "sha256": "ebbaeff50c8f5dae98088385f52e24489a5660193f8af4efc545539f72f5ef0d"
+    },
+    {
+     "path": "Ego/MissionS/MS_Glass.shader",
+     "size": 1877,
+     "sha256": "f64c71fd78f6d79cc7ff15edc1744a2878f550bb374cce7e17e6861018966fd3"
+    },
+    {
+     "path": "Ego/MissionS/MS_Glass.tres",
+     "size": 444,
+     "sha256": "f5f719817b4b4625b9564c7d447be08b9c48589fcd22cc617f5713d3ee5358e8"
+    },
+    {
+     "path": "Ego/MissionS/MS_Glow.shader",
+     "size": 753,
+     "sha256": "832cddc56c2183f3d6e0835b6b4cd5fd5aa798f8a512e3e5b43af0cda82fa4f0"
+    },
+    {
+     "path": "Ego/MissionS/MS_Glow.tres",
+     "size": 198,
+     "sha256": "4422677887eaa27aac04218f5acda234482429362800b26335d50d80581cff51"
+    },
+    {
+     "path": "Ego/MissionS/MS_Hidden.material",
+     "size": 702,
+     "sha256": "edf40656611189b641066b77504b443d04dc1bbd80c793831cac1117167a0905"
+    },
+    {
+     "path": "Ego/MissionS/MS_Lamp.shader",
+     "size": 734,
+     "sha256": "ca5a38ff811c42b7cc5b02a5c7e1efb83e5594b2c0f9c7a0b4c5c1b9bad61d63"
+    },
+    {
+     "path": "Ego/MissionS/MS_Lamp.tres",
+     "size": 198,
+     "sha256": "439b2aa8863e516b57d8adefe12cb2da9bc6a7d0811fdf0459a7bf08035b39af"
+    },
+    {
+     "path": "Ego/MissionS/MS_Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
+     "path": "Ego/MissionS/MS_RearFog.shader",
+     "size": 117,
+     "sha256": "58aec6847c3e290ad6a1263d231061b300cc645d7e5388225d4a54bc56b06351"
+    },
+    {
+     "path": "Ego/MissionS/MS_RearFog.tres",
+     "size": 204,
+     "sha256": "6d6f45882a05b426f9db1b4705dd128b4e7bb34aa77d2eaa829c11c9da3e15b4"
+    },
+    {
+     "path": "Ego/MissionS/MS_Shadow.shader",
+     "size": 759,
+     "sha256": "39323f51717429df60e1db46c2537dfd4aaa4838fd5b29df3c62ef622b3d05d7"
+    },
+    {
+     "path": "Ego/MissionS/MS_Shadow.tres",
+     "size": 325,
+     "sha256": "31f845e82ee60d04bf0a99a78d1e1a6a436bc5bd6ba54b598a1938f4f00450ec"
+    },
+    {
+     "path": "Ego/MissionS/MS_Wheel.tscn",
+     "size": 336,
+     "sha256": "8e7fa93848ce38ea30699c27068a1b7111188ed302023bf41c05b58663930f83"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Body.mesh",
+     "size": 458277,
+     "sha256": "3449114d7e7f3b6f0ddd3bd188f8075ebeb705707a54f3192c316d8baf435ed5"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Body2.mesh",
+     "size": 468682,
+     "sha256": "ba0e2c6bcf7f331970aed10baf51456e9d90471a25fc026791e76be5743c847f"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Body3.mesh",
+     "size": 365481,
+     "sha256": "70a697df5854fb0ae9092f6254ee41c553c86fed345f1a49e62c69b0ece853aa"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Body_Glass.mesh",
+     "size": 40444,
+     "sha256": "96fd0053e3c0970614ccbe6d2b4b92ef0a43956aeb8a3e19552e35751e1fb1a7"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Brake_F.mesh",
+     "size": 22505,
+     "sha256": "fb349a3bc3c105ee8f29cdb755f5c58456eeb5474ccfa8da8c3248032627d9ca"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Brake_R.mesh",
+     "size": 22392,
+     "sha256": "5cc8ff41d4b0bc0ea7e2e7eb3c1136b76de2bd179d34cdde7aad2351b8cb9ffe"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_DoorL.mesh",
+     "size": 73247,
+     "sha256": "75f619943875b921ce7347ee457cecbb10e337ffd194352bcb5ebd12d3bef139"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_DoorR.mesh",
+     "size": 72243,
+     "sha256": "6e738663d67617815a1b825ecf515649578ee093b05b931fa53abb960df07152"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Drl.mesh",
+     "size": 46936,
+     "sha256": "386001ccb732bf9244f88b56c3020cf1dd16024762d5e449adb71dd63a671a4e"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Empty.mesh",
+     "size": 334,
+     "sha256": "3d804125431e549e431cdb82780e8bc83072ceb5ff8dce67c3ac0aa2cd7dbc0a"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_FogF.mesh",
+     "size": 11177,
+     "sha256": "43adf175f93dc07d0cbe27663b61c63ab0382cd008b800a2804dc209f140786e"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_FogR.mesh",
+     "size": 5661,
+     "sha256": "7f62b215427f6c1e7c9b60d425898f191f4905bf3758492d39f2a2828ad94715"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Ground.mesh",
+     "size": 4034,
+     "sha256": "3e708a1ec1ce29b216ec72562fa450d799f4d35c7328a8df865e53733adb9d19"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Head.mesh",
+     "size": 34360,
+     "sha256": "1f60719fdacf41db3a20f77484d995c2ba02376f9f6d9fe6753e4dd778b27d71"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Hood.mesh",
+     "size": 94024,
+     "sha256": "a5b12dc19a16addd274ae96a7bddd6deef382117928eefa4d05f18ea67e44daa"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_MirrorL.mesh",
+     "size": 15416,
+     "sha256": "9ba05a011e509fd866d25580e5e94688daec1276be846219d227f75b10ab53a6"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_MirrorR.mesh",
+     "size": 14858,
+     "sha256": "fa128f62b21ea929bdd43dce1295ed300a04fc540f5472d4f11067bb7f408eab"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Reverse_L.mesh",
+     "size": 5696,
+     "sha256": "2df2a24eec8deeca7b1c0803da9d8824dc685cf31cb159bc18e1066c6c43bdb8"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Reverse_R.mesh",
+     "size": 5763,
+     "sha256": "a28a66e6bc4d8cbea8ee3e5186dec51b64457c347b3b5d90cc410958b10e71ac"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_StopAll.mesh",
+     "size": 39705,
+     "sha256": "f28d51886161b92af3dfffec3210f2beac89b35653b7e65a10f04626a1fabf67"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_StopC.mesh",
+     "size": 10235,
+     "sha256": "77924dfb9da6976c88538017904893fadafe8f520be9e4dbae48c76cdfdb767b"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Stop_L.mesh",
+     "size": 16502,
+     "sha256": "13205ae7674b2451365b743ddd14b02eefbb18416884dfaacf679acd73457fd7"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Stop_R.mesh",
+     "size": 17120,
+     "sha256": "8be14f3799cf07e1da40a330299ca2f50ba3047268bd47b27ffa463dd68c0bdd"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Tail.mesh",
+     "size": 43203,
+     "sha256": "171b1956b5a26de311318d8ca1520c9b4536d8f5f7f7cf66de2467d9ba49be3e"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Trunk.mesh",
+     "size": 55711,
+     "sha256": "71750b2f2fe85f3881fc03bb1a0f9a086b70608293f778b9d2fb4a54a98c8745"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_TurnF_L.mesh",
+     "size": 9009,
+     "sha256": "0a4edddc69ffa724daf48fccedced6890c7e9088621740b94930805181219431"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_TurnF_R.mesh",
+     "size": 8949,
+     "sha256": "427620cf91abe967cc0834a6e7afa3a68d7bb4b952510953f7ffe727594dca1b"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_TurnR_L.mesh",
+     "size": 6454,
+     "sha256": "8e9149f9dc750ab831d35d3f09cae054bd6a2b96d5028efed431d1fc94dd82a3"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_TurnR_R.mesh",
+     "size": 6634,
+     "sha256": "951aeba74062ef4e0ea9fd44babc64901c9ff65d7b04b7dd150dd8ebe7ed8e06"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_Wheel.mesh",
+     "size": 188734,
+     "sha256": "d54375744bedbae8c3c7a1f277e030a6a361cec9ee9e199ee2752bfcaab36187"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_WindowL.mesh",
+     "size": 10847,
+     "sha256": "46083937dd8630928d5296bf80ce818f51bcb9827cc999ec69e55cabd43e9341"
+    },
+    {
+     "path": "Ego/MissionS/Meshes/MS_WindowR.mesh",
+     "size": 11141,
+     "sha256": "a6ce971cc31429fd788ac848aedf4bc3d831269d570f3518498d9c954b4c40ed"
+    }
+   ],
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ],
+   "preview": {
+    "spin": [
+     {
+      "path": "models/missionshq4/preview/spin_00.jpg",
+      "size": 54823,
+      "sha256": "520f267a3e46aca60aadddd18c2413fdbdcc86179a58a449bf7f016800d14232"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_01.jpg",
+      "size": 54719,
+      "sha256": "ef0f2eaefe48b02286993fafd82556106147fb4c5f0e78d33689eca6fb235d34"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_02.jpg",
+      "size": 54290,
+      "sha256": "aaa722e9942f079ad377b292337c4b9df2567a659459954e4e45c581b11bce58"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_03.jpg",
+      "size": 54530,
+      "sha256": "d3a92de63553ce31fc66b0d3440514ae2ba09dabd4eaf3d4a95c5fc1c0e38e3a"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_04.jpg",
+      "size": 53987,
+      "sha256": "63d1d9d14d3608d021e8fa6939fa28d3bf7daa27d8533baf45436cf04925e105"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_05.jpg",
+      "size": 52985,
+      "sha256": "cad6972c8a4efb118fcc0f2b89f7f3065313bc0162f6c3ec730085192fde0be3"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_06.jpg",
+      "size": 52095,
+      "sha256": "7804eea8575db4b75d2f37d78461b6861070410d588ee9ffd58cfd227e509a0c"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_07.jpg",
+      "size": 51685,
+      "sha256": "ce693a465f7bd7b0fcdbc2b29542d5186e9143135b73d54b68c0e3c48201ca45"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_08.jpg",
+      "size": 51737,
+      "sha256": "f72e2da6147415f6bfaadbd0fc8cad61ac8fe46e335e1d7489de5734f0ca0bed"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_09.jpg",
+      "size": 51024,
+      "sha256": "ca5474ca728e5bdce59761fdda68df6951199c9b7d326f3a0722f46a64d9907a"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_10.jpg",
+      "size": 50482,
+      "sha256": "9a2649862bf9a60b8626b765ea6f602b8e9c5604770e48dd6892c8ded71375d8"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_11.jpg",
+      "size": 50480,
+      "sha256": "c61a0ab94d07e3c74148ca833df57f8f7c2ff9b2e0562eb4c5a7ebd8bcabcde7"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_12.jpg",
+      "size": 51347,
+      "sha256": "7681fb0f386f74c7df72893d45d24be249822b2b073220f955783443dff1f192"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_13.jpg",
+      "size": 49128,
+      "sha256": "9809c87116f4de18235e88af8748858b7f744642263471abd6cdf26b8e7ce638"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_14.jpg",
+      "size": 46664,
+      "sha256": "97b6993dc47326ef39109a068e9cd8a8c7bcf8ea73be2890f2ee0c2eaf9719cb"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_15.jpg",
+      "size": 46104,
+      "sha256": "8ccdc1d497c2824374359719b23b5a593c2e1d11827e819d57307f968b0bd465"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_16.jpg",
+      "size": 48153,
+      "sha256": "8ad5962c44a2dda8cbd4824c296f863ca7dfb73485d4209e046cfb25c85b569d"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_17.jpg",
+      "size": 50185,
+      "sha256": "a03d5872452822439006199349c06ec69e501f53382e8e406bb071697cd5ea17"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_18.jpg",
+      "size": 50256,
+      "sha256": "0eb10710a4b460043218284b8663c5cd1b191ce416110bbcfecbefd9869c5153"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_19.jpg",
+      "size": 50884,
+      "sha256": "ad432c8218e902cd5416a4be43bf5aa9e7154d6ffec53202b7da33903e6373d9"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_20.jpg",
+      "size": 52357,
+      "sha256": "2a81993824a8cbaa18b22668030677d5add4aea88fa3d6acafc44c9e05ad2221"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_21.jpg",
+      "size": 53029,
+      "sha256": "75a8e45c0e8e1bca72e4b25805fde6db201e7e515751cdb4168d344aad49f691"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_22.jpg",
+      "size": 53399,
+      "sha256": "d1b3a09dbe9c1704cf6484d74ed3c7a94bbd138ee8fc7c2b99c12fdbf5672382"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_23.jpg",
+      "size": 53506,
+      "sha256": "6290a0fabe93613c9bf32096f3e9ce5b33621a9bf084bd66f5ad148ad7e8d8fe"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_24.jpg",
+      "size": 54110,
+      "sha256": "ac3581c02abb0e323a0837e241662b7b37a0609f51230e7977e1a7075ed7bf12"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_25.jpg",
+      "size": 54642,
+      "sha256": "3b1d718888e15e1172e5de8292669db765f27a5442ce01b7c89af8ce08586d33"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_26.jpg",
+      "size": 54332,
+      "sha256": "878f0c506f2f51e36b0c9508d7e7469f22823eb7b8c42c4d8a2659d94a45a41d"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_27.jpg",
+      "size": 53874,
+      "sha256": "92ef4dc27c085a284f2614d22494758e13045b7ce205233adb9b2dc7f7c09428"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_28.jpg",
+      "size": 54368,
+      "sha256": "d7bd0e0d7e762c6e373bf852f9e27ff688567f7ed45711c8230c890686d7290e"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_29.jpg",
+      "size": 54168,
+      "sha256": "a51dc9c583d7c083eace369169a31985efcdf0912341782c2f061b76a6e74084"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_30.jpg",
+      "size": 54485,
+      "sha256": "e0253a1a83eeb08039ab65d393410e92a5d76b7b5d2cecefaa88cfb62ab2c6d0"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_31.jpg",
+      "size": 53999,
+      "sha256": "1e8e5c971f29b447a2fecea0dbb56cbdb88998a406bba4858c13a65bdc589b88"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_32.jpg",
+      "size": 52859,
+      "sha256": "07408b54d991a9c8debaa1903638f06df6d4d088f5690320b09d2e0661973fa5"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_33.jpg",
+      "size": 52370,
+      "sha256": "df0a8c2dfad843fc8ce3a54b0a1328d65914feb8cb217989f9e485816b2b0425"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_34.jpg",
+      "size": 53005,
+      "sha256": "a2efa5658c6125330cc6af86bd7cf5163eda3dd532baa145c65339f7eab3eea1"
+     },
+     {
+      "path": "models/missionshq4/preview/spin_35.jpg",
+      "size": 54433,
+      "sha256": "749b2b390a5293b0c79c524d9f327165712f7e869efccd70b82a01043703c4f1"
+     }
+    ],
+    "shots": [
+     {
+      "title": "大灯",
+      "path": "models/missionshq4/preview/shot_lights.jpg",
+      "size": 54275,
+      "sha256": "359f744b9764f0710b9d13f09de5ff25b79c273e196ae239efbcd9aeb08a43cb"
+     },
+     {
+      "title": "刹车",
+      "path": "models/missionshq4/preview/shot_brake.jpg",
+      "size": 50344,
+      "sha256": "5a8811509ae53160a9d84690a09d097d1492a36c9ed86f1297f2f753d9f0726f"
+     },
+     {
+      "title": "转向",
+      "path": "models/missionshq4/preview/shot_turn.jpg",
+      "size": 50296,
+      "sha256": "6ccd78e8d1f3fdddf645013f05c8f72aea7d5f9af694b600f4a67f74b0bdeaf7"
+     },
+     {
+      "title": "倒车",
+      "path": "models/missionshq4/preview/shot_reverse.jpg",
+      "size": 45290,
+      "sha256": "0053b40b4228b69685fe0246d1d160735abcb123d79b1326bf8719b8f7345a59"
+     },
+     {
+      "title": "双门开启",
+      "path": "models/missionshq4/preview/shot_doors.jpg",
+      "size": 49560,
+      "sha256": "17cab1fdf032892d49890a88297acc6f7594163de4487717849da855b5ef4867"
+     },
+     {
+      "title": "前后舱盖",
+      "path": "models/missionshq4/preview/shot_flaps.jpg",
+      "size": 53151,
+      "sha256": "469614304c08e2ef91b42917a21a2e0b9400212f85d8f01ea1cdbb8125ee8906"
+     }
+    ],
+    "tire": {
+     "day": {
+      "path": "models/missionshq4/preview/tire.png",
+      "size": 114509,
+      "sha256": "7d857f0b81f80be4b746a3262c94e158f201f703c02d9d334cfb1a52eaa6abfc"
+     },
+     "night": {
+      "path": "models/missionshq4/preview/tire.png",
+      "size": 114509,
+      "sha256": "7d857f0b81f80be4b746a3262c94e158f201f703c02d9d334cfb1a52eaa6abfc"
+     }
+    }
+   },
+   "download_size": 5542397,
+   "shot_titles": {
+    "shot_doors": "双门开启",
+    "shot_flaps": "前后舱盖"
+   }
+  },
+  {
+   "id": "huayra",
+   "name": "Pagani Huayra Coupé · 蓝碳玻璃后盖",
+   "version": "0.4",
+   "author": "BIGGOD",
+   "description": "蓝碳车身、曲面玻璃后盖和独立 V12 展示舱，保留鸥翼门、主动扰流板、车灯与轮组。纯模型，本机预览版。",
+   "changes": "去掉补能资源和四张补能预览图。车身、动画和胎压图不变。仅桌面验证。",
+   "requires": {
+    "cars": [
+     "MODEL_3"
+    ],
+    "base_sha256": [
+     "untested"
+    ]
+   },
+   "root": "models/huayra/resources",
+   "pictures": "models/huayra/preview",
+   "shot_titles": {
+    "shot_doors": "鸥翼门",
+    "shot_flaps": "前后扰流板"
+   },
+   "files": [
+    {
+     "path": "Ego/3/Model_3.tscn",
+     "size": 44509,
+     "sha256": "4959c65a5b24e2383e2b662ffb14f3e630e886cf39e104e8d0affdd531457640"
+    },
+    {
+     "path": "Ego/Huayra/Axle.gd",
+     "size": 497,
+     "sha256": "b0cb5f06f89e50ee902a9733dc485b2e182a862694ebe90678ec56a20562a182"
+    },
+    {
+     "path": "Ego/Huayra/Body.shader",
+     "size": 4973,
+     "sha256": "89b20594b250fee66312546011036ba12c821074e3c8e7ffed13d54c70849538"
+    },
+    {
+     "path": "Ego/Huayra/Body.tres",
+     "size": 426,
+     "sha256": "712c2130e8ca7745d8d0a179d07086eb5bd038501412efaf83dddbe8849d4d85"
+    },
+    {
+     "path": "Ego/Huayra/Brakes_F.tscn",
+     "size": 634,
+     "sha256": "8905236d31fd27609b69c5a40cb7ac7381f315751fe0ff7f96720fe789e18e22"
+    },
+    {
+     "path": "Ego/Huayra/Brakes_R.tscn",
+     "size": 634,
+     "sha256": "824aabb49012104f1232a010cf53c6c660d644f2aff8dc8278d0ea9684369250"
+    },
+    {
+     "path": "Ego/Huayra/Glass.shader",
+     "size": 2199,
+     "sha256": "27060dd2e0c507c7aeb02747c499bc34f3f508b03d0c5dbb665f717b7ee64072"
+    },
+    {
+     "path": "Ego/Huayra/Glass.tres",
+     "size": 311,
+     "sha256": "319bc68e791918028bb6f373bc833542da846a4ba6e36f5952f426a627ac6703"
+    },
+    {
+     "path": "Ego/Huayra/Glow.shader",
+     "size": 753,
+     "sha256": "832cddc56c2183f3d6e0835b6b4cd5fd5aa798f8a512e3e5b43af0cda82fa4f0"
+    },
+    {
+     "path": "Ego/Huayra/Glow.tres",
+     "size": 190,
+     "sha256": "ea135221eff70358142d331a2e63fb9f67236a0e70a260b5ff7fea7e96b57e03"
+    },
+    {
+     "path": "Ego/Huayra/HQ/Contact.stex",
+     "size": 131092,
+     "sha256": "9937f9660cdac9bcd515691b98a2f6e404487c57110d45f944f5edfcb9415cce"
+    },
+    {
+     "path": "Ego/Huayra/HQ/Studio.stex",
+     "size": 737300,
+     "sha256": "80836395114fcf7a7227032a8b8fda5b648590bf54b54b7299e8b292cc0efd12"
+    },
+    {
+     "path": "Ego/Huayra/HQ/Twill.stex",
+     "size": 65556,
+     "sha256": "86eb77661deeac89afae6e079e0b8f2699da4716dd6616a166664cf43f7ee82c"
+    },
+    {
+     "path": "Ego/Huayra/Hidden.material",
+     "size": 702,
+     "sha256": "edf40656611189b641066b77504b443d04dc1bbd80c793831cac1117167a0905"
+    },
+    {
+     "path": "Ego/Huayra/Lamp.shader",
+     "size": 734,
+     "sha256": "ca5a38ff811c42b7cc5b02a5c7e1efb83e5594b2c0f9c7a0b4c5c1b9bad61d63"
+    },
+    {
+     "path": "Ego/Huayra/Lamp.tres",
+     "size": 190,
+     "sha256": "9aa5e6aeb288a115aec1910e0a34584f982ed8b57d6dc83d3b6b5472a60e5b16"
+    },
+    {
+     "path": "Ego/Huayra/Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Body.mesh",
+     "size": 809287,
+     "sha256": "621af3c2c4a60bbbe1e649c86b5110a131d7b7cbad5952c92251b75fcdaa3fe4"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Body2.mesh",
+     "size": 803261,
+     "sha256": "29583347082e014d83ea22f742555aea271060391f83b8263b374671e2fdf98b"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Body3.mesh",
+     "size": 563520,
+     "sha256": "dab6dc8062717d84505799c7848aa507d76adac800f71d4ac39bb6f673893894"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Body_Glass.mesh",
+     "size": 92860,
+     "sha256": "97b3806be6c45d1d52bde3d8e1d58ba6eaeb1ba6195334cad247781bcccbab6a"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/BrakeFL.mesh",
+     "size": 9511,
+     "sha256": "fa279d1dfcba966654095ed3b6431b1a1d1e0d4417a7e7616cf6b60fbd1c0ed4"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/BrakeFR.mesh",
+     "size": 9538,
+     "sha256": "f9c4a7241e92750e1f5ad48c887d381b3cbb00dc43c5cdea905d92a463376f96"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/BrakeRL.mesh",
+     "size": 9549,
+     "sha256": "d3e99042ab60dd305abaff20df7377cdb6139331b5fad229d1602c0513706e65"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/BrakeRR.mesh",
+     "size": 9541,
+     "sha256": "86b6ad9be4cc464c917ed6780c0d5bfaeddcc0e10006a7d833b79c924f0634e6"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/DoorL.mesh",
+     "size": 197157,
+     "sha256": "53483e00520d7a9589c61ae5c70163903fc324480b48a77846df93d576753ce6"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/DoorR.mesh",
+     "size": 205401,
+     "sha256": "195fbe8d41154e79ad6d927039c2495886f358b33737741a813afb1609ce46c8"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Drl.mesh",
+     "size": 10904,
+     "sha256": "21e670f461d57b6f44d7ae3be23a522b51e8776ed0e27541c524859b25e574ee"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Empty.mesh",
+     "size": 380,
+     "sha256": "e932183c9a84bad4420f12c7ed038de63e898a0c169e5bf804914faebb69a2e8"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/FL.mesh",
+     "size": 278412,
+     "sha256": "fc448c56d89e089340fbc3020369b7f22037d0ec13cc11f40f9994ebaabbd623"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/FR.mesh",
+     "size": 278719,
+     "sha256": "3c10e02207dda55cb77b845bdd946c6fd650ad4957df4300d4836d20453b5c70"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/FogF.mesh",
+     "size": 5783,
+     "sha256": "da301038bee4d783f6db89ce660252c6308a926f0c97d9952a08919cae22ff98"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/FogR.mesh",
+     "size": 1739,
+     "sha256": "012836da4846ead62f8edd68397c30172188ad1a34cc49ea5bf002179050b6b6"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Ground.mesh",
+     "size": 385,
+     "sha256": "65a704c0d13d7a51b7408a633d01e87fdc418d1b293322700e8adee47b2d746d"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Head.mesh",
+     "size": 9932,
+     "sha256": "03a6a6104dd5b7b89c46078fbc204dbbb0db0544792fdb31443bf65c1785aa85"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Hood.mesh",
+     "size": 14597,
+     "sha256": "ed1100186d1fe1c8f937a8692e575e7ddad5b878a1de2369ccd3a7ffea0aa174"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/MirrorL.mesh",
+     "size": 22985,
+     "sha256": "08ea130e2964e6ac62ba1e337ce2540d298364bc591d163ed3cdbc6b872ae667"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/MirrorR.mesh",
+     "size": 22937,
+     "sha256": "105bed3154749ade045250bcc55f55be6cd8bf683f5ed1b5f8f1f44cdf24b2ac"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/RL.mesh",
+     "size": 280286,
+     "sha256": "dec20d443333caec4fca9c83d5ca466a6e77d14fb517839c3415da0697b80d20"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/RR.mesh",
+     "size": 280196,
+     "sha256": "302ab00a607cef59ebb0fc65add87b7471e31ad74429261fe2a99c3c6c659476"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Reverse_L.mesh",
+     "size": 2524,
+     "sha256": "bfd21523f8c39e496c06d323f6642347a7cbb88220e348c24bd76641ae772627"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Reverse_R.mesh",
+     "size": 2518,
+     "sha256": "ec7978c5214c2ec7e5ea77ab4f38bd6ae1dff1485ea6e0f0c53e3a3b3bc77af0"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/SkyL.mesh",
+     "size": 7199,
+     "sha256": "cbc63d2fb76c6a8d834b3b49fd8a8e94cdd7bf502a4306f8b97ac362cc48b116"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/SkyR.mesh",
+     "size": 6465,
+     "sha256": "9648c92d3e85777f66b8ec567038fc1a18c731744929684116cfe5053b29951b"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/StopAll.mesh",
+     "size": 30782,
+     "sha256": "7e8557a0b90c4339c44601b9ef1c0c2014c44cebc2242b41af8786db129a0f09"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/StopC.mesh",
+     "size": 9899,
+     "sha256": "27d184c57db2f6831cc0e31e1259f3712d8e4ed7952d0d9e577d21f2d2dc809c"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Stop_L.mesh",
+     "size": 10528,
+     "sha256": "f23e925835a29ddce7db3f2abf354944ba28a0b151e99d63f81eab576aa13f2f"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Stop_R.mesh",
+     "size": 10429,
+     "sha256": "8758f645a63407cc56d59a1e83ab64d7c38e184bbcec4ed0b24c7c27652f69ac"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Tail.mesh",
+     "size": 20931,
+     "sha256": "9fcdb10a97f0285931993c8db112648cbb2abe9a68806aeb493f27d6ceed2f15"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/Trunk.mesh",
+     "size": 8597,
+     "sha256": "5a111411e906353009355ee4695ec7c23bd38d8b5b4c4eabc2cd6868e059d6bc"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/TurnF_L.mesh",
+     "size": 3349,
+     "sha256": "a1504d9b84b6ac5812f5412c029c828d597afd33861f29176d2978ccf9ca6845"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/TurnF_R.mesh",
+     "size": 3347,
+     "sha256": "bfd998fc90d166ff94802be3517890b5d4758befb2be7b1b430724e77de925b8"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/TurnR_L.mesh",
+     "size": 2519,
+     "sha256": "c2e63f7c0d870c91a7da26cf17e916fc9da41fb5759d01b06418bcfb6e416c93"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/TurnR_R.mesh",
+     "size": 2497,
+     "sha256": "d19df6e61e8a01e6c3c604b98213f9f615fafecde3a323b9231ebf7dd63abdea"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/WindowL.mesh",
+     "size": 8701,
+     "sha256": "17300dbf2b9fd66cb758576def371388e79bcdbbe1ae45edc317006ca0637cf0"
+    },
+    {
+     "path": "Ego/Huayra/Meshes/WindowR.mesh",
+     "size": 7842,
+     "sha256": "50c35557d2be4106350a0d93aea77d8fca7f56309f5890d9b5b007c2e656b832"
+    },
+    {
+     "path": "Ego/Huayra/RearFog.shader",
+     "size": 117,
+     "sha256": "58aec6847c3e290ad6a1263d231061b300cc645d7e5388225d4a54bc56b06351"
+    },
+    {
+     "path": "Ego/Huayra/RearFog.tres",
+     "size": 196,
+     "sha256": "0c7a2914c0524bb7c8ae7d8570164169eb0e33bd5967709bd124dc0c7c232f34"
+    },
+    {
+     "path": "Ego/Huayra/Shadow.shader",
+     "size": 759,
+     "sha256": "3f3dd7d3673e2434b034b6e8cbcfd36ecdcc4341886030345991fd720fce5a4c"
+    },
+    {
+     "path": "Ego/Huayra/Shadow.tres",
+     "size": 315,
+     "sha256": "8e6558d32349ff42b8b1c64773bda8c4aebc010adc8c9d891622ce613dec8502"
+    },
+    {
+     "path": "Ego/Huayra/Wheel.tscn",
+     "size": 1014,
+     "sha256": "e2b22a9c4bee946bc2e82afc9a3a1df11a59d6fcda1bf9434eb67f12c791a3a9"
+    }
+   ],
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ],
+   "preview": {
+    "spin": [
+     {
+      "path": "models/huayra/preview/spin_00.jpg",
+      "size": 55167,
+      "sha256": "8a2d522981906695d7d7302e2d65c7f22075f1261df9c0d8002393e8e4e9c0c5"
+     },
+     {
+      "path": "models/huayra/preview/spin_01.jpg",
+      "size": 54918,
+      "sha256": "d1999d5302727399697d5ecaf415322eed575e16a3c46260f0c48ed6b33edf19"
+     },
+     {
+      "path": "models/huayra/preview/spin_02.jpg",
+      "size": 54617,
+      "sha256": "8ada2dd3cfedabe53a20d1a5dc434482cebc49675627276143332f316cc88a92"
+     },
+     {
+      "path": "models/huayra/preview/spin_03.jpg",
+      "size": 54548,
+      "sha256": "bdc18a652ea6459c04fd04918501df93c02a99342b9f557f77fbed62473ee025"
+     },
+     {
+      "path": "models/huayra/preview/spin_04.jpg",
+      "size": 53697,
+      "sha256": "fc447b35e10b4b3b68aafe45ae26c105f788df2f66f92ce48e252444ab6ec0c5"
+     },
+     {
+      "path": "models/huayra/preview/spin_05.jpg",
+      "size": 52745,
+      "sha256": "d4914ad4fa7d469d98253ca049ea578adba35e9293f6dcce080b5bbc26b19764"
+     },
+     {
+      "path": "models/huayra/preview/spin_06.jpg",
+      "size": 52121,
+      "sha256": "e0063666a36c3db0ffc03a370dda5def50722a41675d88c4c5ad4cb22eaac74c"
+     },
+     {
+      "path": "models/huayra/preview/spin_07.jpg",
+      "size": 52033,
+      "sha256": "17f077ecd94aac2f06bb27d467a6ddd19ae609d63129ca96784bc668c23c00df"
+     },
+     {
+      "path": "models/huayra/preview/spin_08.jpg",
+      "size": 53172,
+      "sha256": "4a608b287dac724650c4ec6b9e68735a0b4eb20fc60d00291fce70df6da31ec8"
+     },
+     {
+      "path": "models/huayra/preview/spin_09.jpg",
+      "size": 53859,
+      "sha256": "d5b22467b35feec6e21710c6bce05aeeda9e557eaced8f580908c403e5afcd4e"
+     },
+     {
+      "path": "models/huayra/preview/spin_10.jpg",
+      "size": 54898,
+      "sha256": "43f482e08e396476201272ebdbfa69cdc88d1cf7890a1956323f16e27c648a87"
+     },
+     {
+      "path": "models/huayra/preview/spin_11.jpg",
+      "size": 57758,
+      "sha256": "9592001abdaa61b4d9ae74f8ea5c20841d629d0860c09c3ca0fcff1dd4fffcab"
+     },
+     {
+      "path": "models/huayra/preview/spin_12.jpg",
+      "size": 60413,
+      "sha256": "f4a2f2a9d48342d7be3b4e2dde4f8a32ae63d9e2fc356005a4b592cfe02aced9"
+     },
+     {
+      "path": "models/huayra/preview/spin_13.jpg",
+      "size": 61426,
+      "sha256": "02e41f882e96a1e306b404820bf3abf09241dfc2c426714a3a17c0908b803cfa"
+     },
+     {
+      "path": "models/huayra/preview/spin_14.jpg",
+      "size": 60429,
+      "sha256": "8cf87cec2cfe52b112d2fe8ebd0ce213a7307b491481338b70588b744e0d6666"
+     },
+     {
+      "path": "models/huayra/preview/spin_15.jpg",
+      "size": 59924,
+      "sha256": "aa51be4b5876ac717cad49c5ab0f294506f3c25d2171d1a5050431627f6139b2"
+     },
+     {
+      "path": "models/huayra/preview/spin_16.jpg",
+      "size": 58626,
+      "sha256": "8820054402c90cdda4ff9f1a306d8dc64131d6693e67387c131bf0a19287ff9c"
+     },
+     {
+      "path": "models/huayra/preview/spin_17.jpg",
+      "size": 57173,
+      "sha256": "6a010f43569c5531cb9364aa9f697596c958e4200feff01dc36232654e4f5d78"
+     },
+     {
+      "path": "models/huayra/preview/spin_18.jpg",
+      "size": 56306,
+      "sha256": "9e2f6d5051b1da6be205fc5faf1de5de294e5ca1dae7c12bf6e7c9c2f4e10c60"
+     },
+     {
+      "path": "models/huayra/preview/spin_19.jpg",
+      "size": 55871,
+      "sha256": "39dc51b34d11dba4c0ffb42399140a098145d39418dc6e74647feb51514bc138"
+     },
+     {
+      "path": "models/huayra/preview/spin_20.jpg",
+      "size": 55354,
+      "sha256": "2d944b3a65934624b31014459d94dd118e7cf2dd167f08bb78be6713b4fafedb"
+     },
+     {
+      "path": "models/huayra/preview/spin_21.jpg",
+      "size": 54922,
+      "sha256": "2751c1e849d38e19c2d908472572f7d7e6abf16140bf67395c61e283e4d584ce"
+     },
+     {
+      "path": "models/huayra/preview/spin_22.jpg",
+      "size": 54134,
+      "sha256": "674454d764edaef4ddd328241cad7738ff2d6fb98705e55b8e59e6f9892fcd4c"
+     },
+     {
+      "path": "models/huayra/preview/spin_23.jpg",
+      "size": 53377,
+      "sha256": "23a0a0a7aa25e5327314ace345fb5502c5f58d4e6c58db334da6179708ef7f7e"
+     },
+     {
+      "path": "models/huayra/preview/spin_24.jpg",
+      "size": 53696,
+      "sha256": "86fd377fd67629a0ffe69294d03561eff43c0c9e6a8d3a6724c16ab64a02b024"
+     },
+     {
+      "path": "models/huayra/preview/spin_25.jpg",
+      "size": 54571,
+      "sha256": "a556ec54d27216085d4db0337eac3a27b48cce68e4a1f9b565881b7033f17aff"
+     },
+     {
+      "path": "models/huayra/preview/spin_26.jpg",
+      "size": 54862,
+      "sha256": "6a2d04c94b229d8f973c15a1670b0a7fbc552569fa3e321963c8ad1211f6b54a"
+     },
+     {
+      "path": "models/huayra/preview/spin_27.jpg",
+      "size": 54437,
+      "sha256": "3674593b1e456d206626f5ecd45bc77edec4f355089f1f89d087f1a044fa43a3"
+     },
+     {
+      "path": "models/huayra/preview/spin_28.jpg",
+      "size": 52764,
+      "sha256": "1d98b5049ff28251d2761292d8b8406a4f53b9b418cb162d150a3b7ceba2b9a8"
+     },
+     {
+      "path": "models/huayra/preview/spin_29.jpg",
+      "size": 53051,
+      "sha256": "076d70bb3a25d87151fb7245285f63f3e7c8108512490a0158a50ff38324e554"
+     },
+     {
+      "path": "models/huayra/preview/spin_30.jpg",
+      "size": 54579,
+      "sha256": "f9f3f823707c645602438bc74994c3fd083a6f797272e6c896a0276bb6c7eac2"
+     },
+     {
+      "path": "models/huayra/preview/spin_31.jpg",
+      "size": 54256,
+      "sha256": "ea047bc751797c4fa929ebb8c82a28b43fc21675f14358a3cd72493cb8e99412"
+     },
+     {
+      "path": "models/huayra/preview/spin_32.jpg",
+      "size": 53264,
+      "sha256": "9b46164eb23f31d9c686301b7e78bade4c7536ed640d347040dfccaedd558966"
+     },
+     {
+      "path": "models/huayra/preview/spin_33.jpg",
+      "size": 52753,
+      "sha256": "1f8d17821a9088eff91b2bc48c440b78ad8fdceae9923c60a53ca176483a57da"
+     },
+     {
+      "path": "models/huayra/preview/spin_34.jpg",
+      "size": 53363,
+      "sha256": "eb5d288c6cd8c9dc7dca0b27e528af0c279ee40d5f5ee78a7e2cf54ef5d99f3a"
+     },
+     {
+      "path": "models/huayra/preview/spin_35.jpg",
+      "size": 54645,
+      "sha256": "b230ab54593fd4aeb9920b8cd10ffc6ec6be22fd0dfa84cccb6e9a72f3056d16"
+     }
+    ],
+    "shots": [
+     {
+      "title": "大灯",
+      "path": "models/huayra/preview/shot_lights.jpg",
+      "size": 55295,
+      "sha256": "a34593f9491f7f76444799b146fbf4dbfec354d25eaed4509ea2ce20d53ab05e"
+     },
+     {
+      "title": "刹车",
+      "path": "models/huayra/preview/shot_brake.jpg",
+      "size": 57848,
+      "sha256": "d3ceaaa97d12037e55afbefc153331e2de59178441b2ac7b9cdc3ec92663028a"
+     },
+     {
+      "title": "转向",
+      "path": "models/huayra/preview/shot_turn.jpg",
+      "size": 56541,
+      "sha256": "32fbce26b2fc763c0bb55fa73b575acf1bead4f461d173e74752eb85dd79a35e"
+     },
+     {
+      "title": "倒车",
+      "path": "models/huayra/preview/shot_reverse.jpg",
+      "size": 53894,
+      "sha256": "6ac0932eef9f2d3ac11c0e1be4a86c4d6dcc2a6fad17b3ed762c639345370c63"
+     },
+     {
+      "title": "鸥翼门",
+      "path": "models/huayra/preview/shot_doors.jpg",
+      "size": 60247,
+      "sha256": "7011a276fb020e4c68053c12b8421167dcb49f03292c7504b69f2e9da424d249"
+     },
+     {
+      "title": "前后扰流板",
+      "path": "models/huayra/preview/shot_flaps.jpg",
+      "size": 59033,
+      "sha256": "6329aca7a5e96ce0af7d5964e05bdf7edb824f7723001ffd9877874c97d9ae13"
+     }
+    ],
+    "tire": {
+     "day": {
+      "path": "models/huayra/preview/tire.png",
+      "size": 147335,
+      "sha256": "af54ff0a24aa87ce5b1b73ec0878f50f9ef8be89fc260733dfff77d7f33101a1"
+     },
+     "night": {
+      "path": "models/huayra/preview/tire.png",
+      "size": 147335,
+      "sha256": "af54ff0a24aa87ce5b1b73ec0878f50f9ef8be89fc260733dfff77d7f33101a1"
+     }
+    }
+   },
+   "download_size": 6554709
+  },
+  {
+   "id": "g63",
+   "name": "Mercedes-AMG G 63 · 亮黑",
+   "version": "0.2",
+   "author": "BIGGOD",
+   "description": "亮黑外漆、深咖棕与炭灰座舱，黑色多辐轮圈和红色卡钳。独立纯模型。仅做桌面验证，未测试原厂包或实车。",
+   "changes": "去掉补能资源和四张补能预览图。车身、动画和胎压图不变。仅桌面验证。",
+   "requires": {
+    "cars": [
+     "MODEL_3"
+    ],
+    "base_sha256": [
+     "untested"
+    ]
+   },
+   "root": "models/g63/resources",
+   "pictures": "models/g63/preview",
+   "shot_titles": {
+    "shot_doors": "四门开启",
+    "shot_flaps": "前盖与尾门"
+   },
+   "files": [
+    {
+     "path": "Ego/3/Model_3.tscn",
+     "size": 46528,
+     "sha256": "9f3cd682007a5261096ae747396742b321363fc391a3ac5ac737bca43b5a4286"
+    },
+    {
+     "path": "Ego/AMGG63/Axle.gd",
+     "size": 497,
+     "sha256": "b0cb5f06f89e50ee902a9733dc485b2e182a862694ebe90678ec56a20562a182"
+    },
+    {
+     "path": "Ego/AMGG63/Body.shader",
+     "size": 4378,
+     "sha256": "1f6e34698d9feccc9330edfca597f3a0d169a4402db27582716c423fc9dfe246"
+    },
+    {
+     "path": "Ego/AMGG63/Body.tres",
+     "size": 426,
+     "sha256": "b84396b67717dcc65fb2bc487ef9b322f8b24d3d9c39b3ea7d5a0f42b6588d3d"
+    },
+    {
+     "path": "Ego/AMGG63/Brakes_F.tscn",
+     "size": 634,
+     "sha256": "3c494054e21fcaa13dd227a618615f1368e29e3d04e0b66d764885c10455ee27"
+    },
+    {
+     "path": "Ego/AMGG63/Brakes_R.tscn",
+     "size": 634,
+     "sha256": "2151b20691d7e878c1ae6bb5fb7d466b99ea2ab658bcd232c09f1c043f4c076e"
+    },
+    {
+     "path": "Ego/AMGG63/Glass.shader",
+     "size": 1784,
+     "sha256": "9191a0864daf9533deba4b7f3f80fadcba31a09712347058fc1e44d01566e9d8"
+    },
+    {
+     "path": "Ego/AMGG63/Glass.tres",
+     "size": 311,
+     "sha256": "691b4c1f16248e6ffed302a50d5d704ee90dd66d75b3a12f4223abd7f0247779"
+    },
+    {
+     "path": "Ego/AMGG63/Glow.shader",
+     "size": 753,
+     "sha256": "832cddc56c2183f3d6e0835b6b4cd5fd5aa798f8a512e3e5b43af0cda82fa4f0"
+    },
+    {
+     "path": "Ego/AMGG63/Glow.tres",
+     "size": 190,
+     "sha256": "1817fa19da7f304cee67dfd939678869d497bd55a286e901a5cdc6a09a2773b0"
+    },
+    {
+     "path": "Ego/AMGG63/HQ/Contact.stex",
+     "size": 131092,
+     "sha256": "08f37ae1f496b1185940a92c892ffecfd53f76bfb6ba91c3a7a06346a2df3755"
+    },
+    {
+     "path": "Ego/AMGG63/HQ/Studio.stex",
+     "size": 737300,
+     "sha256": "80836395114fcf7a7227032a8b8fda5b648590bf54b54b7299e8b292cc0efd12"
+    },
+    {
+     "path": "Ego/AMGG63/HQ/Twill.stex",
+     "size": 65556,
+     "sha256": "86eb77661deeac89afae6e079e0b8f2699da4716dd6616a166664cf43f7ee82c"
+    },
+    {
+     "path": "Ego/AMGG63/Hidden.material",
+     "size": 702,
+     "sha256": "edf40656611189b641066b77504b443d04dc1bbd80c793831cac1117167a0905"
+    },
+    {
+     "path": "Ego/AMGG63/Lamp.shader",
+     "size": 734,
+     "sha256": "ca5a38ff811c42b7cc5b02a5c7e1efb83e5594b2c0f9c7a0b4c5c1b9bad61d63"
+    },
+    {
+     "path": "Ego/AMGG63/Lamp.tres",
+     "size": 190,
+     "sha256": "39c132128cf3fb70cfa9a2823871ba7f26c1ed095e2125034291b7b678634af9"
+    },
+    {
+     "path": "Ego/AMGG63/Lamps.gd",
+     "size": 1741,
+     "sha256": "c92f686a52b2cf2446ea50cca867f35da74292302bb04df6e6a180e138cee462"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Body.mesh",
+     "size": 601746,
+     "sha256": "b66cc70024dd2efcfad18253d3b6e9bbd72bb80e7b09976492a70c5b21691354"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Body2.mesh",
+     "size": 522159,
+     "sha256": "7537bd60a3102f888d25b1249fb3aaf1fec1560904855d4e5f86685f41e018d4"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Body3.mesh",
+     "size": 365776,
+     "sha256": "5637f6076a4c9797c2b5bf96023e2701750c2eda66bb620ec0a284cac0674551"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Body_Glass.mesh",
+     "size": 19272,
+     "sha256": "a4edfdda5830171ba0f22249dce001dc7c95496728983beb7dda07e573d39807"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/BrakeFL.mesh",
+     "size": 16592,
+     "sha256": "67bea5b0951fe74bdb9c89ee7d63b0a800c489ab9a1af4c818f254fc26d82f5f"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/BrakeFR.mesh",
+     "size": 16727,
+     "sha256": "28378868b69a58042e5ed85d1f0beaeb9a0eea8ed0312d73e0fae426bd385e7b"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/BrakeRL.mesh",
+     "size": 16738,
+     "sha256": "83745b57b7c55d5f2140675273b1cfaa5d4952a75eadfa711ce120ec6e2c4f91"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/BrakeRR.mesh",
+     "size": 16662,
+     "sha256": "fe9be8ecd3771c6df53a40fb0303d0a7d6cb8bc8aede2a7abe67c2f7db69c8f0"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/DoorL.mesh",
+     "size": 73209,
+     "sha256": "e4efe1e9984f2032a72f7e470ec942436cdaa266b292fa5ae7915bb289338ced"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/DoorR.mesh",
+     "size": 72998,
+     "sha256": "975a5ab0843b15d109ad373a0ed2c4b8bc81dca8fc892ee72d78a5b011514670"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Drl.mesh",
+     "size": 12414,
+     "sha256": "c1563f2a26c1d85c47fe06f6f14ae96f0613b8db51d5cf5a045c262637162ee6"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Empty.mesh",
+     "size": 380,
+     "sha256": "e932183c9a84bad4420f12c7ed038de63e898a0c169e5bf804914faebb69a2e8"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/FL.mesh",
+     "size": 372721,
+     "sha256": "dca41bad2edabed8cb81be76c9e1d331ad4c79f9e1c15290af8ba91c177707f2"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/FR.mesh",
+     "size": 373761,
+     "sha256": "34d9f7c8a770f941c5a9127c0b971241fb6fcac18c9dbf2bb7ca21f7f3719882"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/FogF.mesh",
+     "size": 1372,
+     "sha256": "e452e4c2f230ae310a90e5c42d39423012196ad600c7208855de2eef2b39fea2"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/FogR.mesh",
+     "size": 3938,
+     "sha256": "e9625a984f3cddead4216e5689dfe79b97aa1cae1e4225641091673495e97614"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Ground.mesh",
+     "size": 385,
+     "sha256": "65a704c0d13d7a51b7408a633d01e87fdc418d1b293322700e8adee47b2d746d"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Head.mesh",
+     "size": 2408,
+     "sha256": "2479117d9337fec46f43bd21c75329f0d2498ae1cdc4b5e8ce1b8b6b66190547"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Hood.mesh",
+     "size": 27327,
+     "sha256": "b215aac90cd81ca2e43aba4c78da4f1301dd652960f3d30e48a9c35b9028a15c"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/MirrorL.mesh",
+     "size": 15983,
+     "sha256": "68f21cb412d09252c8950f01ff2130037be69df9ff5ba524deeede1be3624b04"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/MirrorR.mesh",
+     "size": 15842,
+     "sha256": "559a2d8bfe545f17ec44b6215810f7de68b703b0ac0fc0f940fc034c006312f2"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RL.mesh",
+     "size": 372985,
+     "sha256": "1d88f57f73f56cb9b2cd79e2cdc487332cfaa9c0e23f72574ebc71b2e3e5c990"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RR.mesh",
+     "size": 375078,
+     "sha256": "2502f9018d978665f54f5fc8bd1e6944f5272bdf9d327d3a7d437048f09a9b0f"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RearDoorL.mesh",
+     "size": 57901,
+     "sha256": "da4056d41a8998490ba993564e2c84e221489fda5d3e95ecb8caf963a7761ed6"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RearDoorR.mesh",
+     "size": 57878,
+     "sha256": "f467130ae57c058d3f29e3caacf7d0e90f3cb6716f705deaf7ddfa123cbdd42d"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RearWindowL.mesh",
+     "size": 1884,
+     "sha256": "25770cf47fe273524d2ec4675206fbe739fb34d6d4030f694112d5b075727621"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/RearWindowR.mesh",
+     "size": 1889,
+     "sha256": "6dc950e80698c2af6e3f131f4ba10cc3d07488b11a8d8eca3cdbef740ff5e9ab"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Reverse_L.mesh",
+     "size": 2161,
+     "sha256": "72d68bcb42eaf03490ce44d45a1cc7f0da769a093815b188316d754e7ebcb309"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Reverse_R.mesh",
+     "size": 2165,
+     "sha256": "824ebb22c356b39db9a8c866047cd346e390a12843c8d384bf80d275f5490d89"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/StopAll.mesh",
+     "size": 3286,
+     "sha256": "487bab68976b318571d3dc59ce1c0d3fdc7289403c8432bb0f45edc7ae982e61"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/StopC.mesh",
+     "size": 2094,
+     "sha256": "355a7ae4e6c4aefe08871e9f06c4f1de77765c96e405331705be8c8584153a59"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Stop_L.mesh",
+     "size": 2248,
+     "sha256": "ecd5d51618897f0fdaf0357208ffd3aa05db4b52fc10f07950a51dd8c8ccaf4d"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Stop_R.mesh",
+     "size": 2234,
+     "sha256": "6d9de195ca4025dd2287e3ee3b4f47349fa6e002652a900a87c82c64a9e4a196"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Tail.mesh",
+     "size": 3285,
+     "sha256": "6c201162443cf7339cfde140330fc705d90a2c7be971e5f5c0f02f1960a368c6"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Trunk.mesh",
+     "size": 106456,
+     "sha256": "026dbd2c8063aa4700a876d6c15d0ea80e6c6c305488a78c3cb0be961c032b49"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/Trunk_Glass.mesh",
+     "size": 1766,
+     "sha256": "05a754e97f8c2fb713da176530f28582f6b8b11fe016975dc635d4e5ec506111"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnF_L.mesh",
+     "size": 9113,
+     "sha256": "6c2f61da6aa876642fd0ba3feccf51020053e7dca9c0958c90153d9713d991aa"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnF_R.mesh",
+     "size": 9049,
+     "sha256": "04eab047ce1e06350ea9197d9601442d687a3930c298401734a6879f796405aa"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnMirrorL.mesh",
+     "size": 3229,
+     "sha256": "c1313e30f742caf1c438bb372fdc0d54b011a152f09a16b4b3b5338a10c2831a"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnMirrorR.mesh",
+     "size": 3182,
+     "sha256": "95161d5f9f38e95fa755d69a57729a88facfbbbe6aaeac13cca412554e864835"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnR_L.mesh",
+     "size": 1574,
+     "sha256": "a88137264ce7c79354585bffd7b58de73bfbd973253ee2fa8e54baf6d3667f6b"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/TurnR_R.mesh",
+     "size": 1563,
+     "sha256": "fd6684b91e5dd5cc31673695e649d54eda19d71c7a201babd97ac4f1a199cc27"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/WindowL.mesh",
+     "size": 1890,
+     "sha256": "a0b5c6417b9c7cb832d9409105c59dc63101f894bc116e89636d5040e11d60d2"
+    },
+    {
+     "path": "Ego/AMGG63/Meshes/WindowR.mesh",
+     "size": 1886,
+     "sha256": "cd79d53bc6154777d0d4a9163e93b1365d38cbd9b99c05d17d3ef338616cc86d"
+    },
+    {
+     "path": "Ego/AMGG63/RearFog.shader",
+     "size": 117,
+     "sha256": "58aec6847c3e290ad6a1263d231061b300cc645d7e5388225d4a54bc56b06351"
+    },
+    {
+     "path": "Ego/AMGG63/RearFog.tres",
+     "size": 196,
+     "sha256": "5efa9ebd9595ecddd704a56e8777c16fa9660b87a963ac527c40cbf9974ca9d1"
+    },
+    {
+     "path": "Ego/AMGG63/Shadow.shader",
+     "size": 759,
+     "sha256": "3f3dd7d3673e2434b034b6e8cbcfd36ecdcc4341886030345991fd720fce5a4c"
+    },
+    {
+     "path": "Ego/AMGG63/Shadow.tres",
+     "size": 315,
+     "sha256": "bb649ebe5b0476fabd7b57e2ea1a3c7dfed81e6a3ba5d053f87b28c5336904dd"
+    },
+    {
+     "path": "Ego/AMGG63/Wheel.tscn",
+     "size": 1014,
+     "sha256": "c6faf7e4165a531a7ee44e3f41abddb08365f937513b87994a87cda9fe9a9913"
+    }
+   ],
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ],
+   "preview": {
+    "spin": [
+     {
+      "path": "models/g63/preview/spin_00.jpg",
+      "size": 65103,
+      "sha256": "aaed012eebd2e2e33b25bef74cd1dd11ccb11986b8d21f7f364bf801f387ba50"
+     },
+     {
+      "path": "models/g63/preview/spin_01.jpg",
+      "size": 64355,
+      "sha256": "5b0a3469a2153e86163289fb52546d87897b439d23cf3b5dedd882dd7adcaba7"
+     },
+     {
+      "path": "models/g63/preview/spin_02.jpg",
+      "size": 63154,
+      "sha256": "5c9e23b8458a2d3ff1301446c9792d115f85fcd6f6077600e0f8b46322834617"
+     },
+     {
+      "path": "models/g63/preview/spin_03.jpg",
+      "size": 62880,
+      "sha256": "ff5166304b2ccf89c0219cae71ceae7b11917936b9b0f1f84fec44f0e0461e92"
+     },
+     {
+      "path": "models/g63/preview/spin_04.jpg",
+      "size": 60165,
+      "sha256": "741920d35ce225ee4b40514ab5be9b9df06dac7fdaf7535859f8d2ed8aeafb1e"
+     },
+     {
+      "path": "models/g63/preview/spin_05.jpg",
+      "size": 56925,
+      "sha256": "b9535e613223879521fe849ea9abb74d8bcb71706130508359078c8e31bc1f00"
+     },
+     {
+      "path": "models/g63/preview/spin_06.jpg",
+      "size": 57079,
+      "sha256": "61981288ae9a4a983656315f8ac24ca5a10860a339a75a08312eda79ce63397b"
+     },
+     {
+      "path": "models/g63/preview/spin_07.jpg",
+      "size": 59560,
+      "sha256": "6b69ac1be984474c5f6a20341a699eb102422275e843a6fda18fb46d8be6e175"
+     },
+     {
+      "path": "models/g63/preview/spin_08.jpg",
+      "size": 60769,
+      "sha256": "513f709e56580f997ed351beada7f3cd6ba3189050bbc0af2d037d19635fe50d"
+     },
+     {
+      "path": "models/g63/preview/spin_09.jpg",
+      "size": 59092,
+      "sha256": "b0068b0c04be66e2199b98d407a7c7c87895d546f02bd57ec9ac2b83517ce352"
+     },
+     {
+      "path": "models/g63/preview/spin_10.jpg",
+      "size": 57703,
+      "sha256": "d6c54b4f3b70ace1fd0c009baa3de78818c0ebe828211d793937aab2fd1ee5d8"
+     },
+     {
+      "path": "models/g63/preview/spin_11.jpg",
+      "size": 57074,
+      "sha256": "bb8494f80ea5ca845123edf920202cbaf80b9bfc9c8ad59af0f1a085faef38cb"
+     },
+     {
+      "path": "models/g63/preview/spin_12.jpg",
+      "size": 57293,
+      "sha256": "8071218a977d93a5da9e1146607dd8ae7c2f3eb5cdb15483fa8531ab4cd0d365"
+     },
+     {
+      "path": "models/g63/preview/spin_13.jpg",
+      "size": 53690,
+      "sha256": "e1b7d6fa5c202186a4d5c94998511365f0528984701d2b7cb705a4ba4531d4a7"
+     },
+     {
+      "path": "models/g63/preview/spin_14.jpg",
+      "size": 46970,
+      "sha256": "02eb7be445c72f26cda5f02c8c15e2a84ac5f212ceb46de09cbb4aa63cc7a4f8"
+     },
+     {
+      "path": "models/g63/preview/spin_15.jpg",
+      "size": 47331,
+      "sha256": "75d44e5adc3a5d39628cbf2e272bc19bd56143c823252a025cdfcfe5b2008fd7"
+     },
+     {
+      "path": "models/g63/preview/spin_16.jpg",
+      "size": 55110,
+      "sha256": "146b8a3581d076d237fe4e7d33fee25fd28b22652e4ec54b3000b158569d8a11"
+     },
+     {
+      "path": "models/g63/preview/spin_17.jpg",
+      "size": 58637,
+      "sha256": "e4bcb3b71a3d8e21b323bf079ba5c6ae38dc42ed9ca1559feb020f35c85db11b"
+     },
+     {
+      "path": "models/g63/preview/spin_18.jpg",
+      "size": 57285,
+      "sha256": "b3d423765912a688f89eb8fb75f0904e36d4c0fb6d1b3caf753b146a6be690bc"
+     },
+     {
+      "path": "models/g63/preview/spin_19.jpg",
+      "size": 57538,
+      "sha256": "7034106204bd970f2548d9aa11e3680a10540a172f19a0cc7baba6c460eae044"
+     },
+     {
+      "path": "models/g63/preview/spin_20.jpg",
+      "size": 58392,
+      "sha256": "c5447f8f1a76726a0d3e851632f0b999a5906ab01250358e03f99e2305045475"
+     },
+     {
+      "path": "models/g63/preview/spin_21.jpg",
+      "size": 60020,
+      "sha256": "ef2826cf428b49637ab5cf591498821a85cf0a1b50c98710a293be3c0f861528"
+     },
+     {
+      "path": "models/g63/preview/spin_22.jpg",
+      "size": 58443,
+      "sha256": "ccc4a704467444bfba593ae63cbd9ec45d9585578f96a9f25ee50689f1ac08e1"
+     },
+     {
+      "path": "models/g63/preview/spin_23.jpg",
+      "size": 55883,
+      "sha256": "3bf836d561d5b2cf09576f2cdbd96edb6d37932d9ac776c84955290ec7532feb"
+     },
+     {
+      "path": "models/g63/preview/spin_24.jpg",
+      "size": 55770,
+      "sha256": "7aaefec42fce4775be9c6778f791e63723b650801af3f627d3fc3c49a0701a89"
+     },
+     {
+      "path": "models/g63/preview/spin_25.jpg",
+      "size": 59950,
+      "sha256": "28f77b978cbff952742bce03a366c9ca1d217176011cb49939d8bb26647e5ef4"
+     },
+     {
+      "path": "models/g63/preview/spin_26.jpg",
+      "size": 62351,
+      "sha256": "4c8651fbbb975fd3883ae6ee23d832478cdef67b711650c702f8ea5ce8850281"
+     },
+     {
+      "path": "models/g63/preview/spin_27.jpg",
+      "size": 62710,
+      "sha256": "ad3ebde79b9cb9660ce9861a1fb82e9601743c15bb54c93487bc6ff7c07421ca"
+     },
+     {
+      "path": "models/g63/preview/spin_28.jpg",
+      "size": 63305,
+      "sha256": "ef7fab4777a32169ee8dfe9f58e4727ee76531d4f221a1f7ff1e442c8fbcf81a"
+     },
+     {
+      "path": "models/g63/preview/spin_29.jpg",
+      "size": 65713,
+      "sha256": "f89e864a7fbfb1031048f640463869069cc16c25867ff55eaf6ab828add32156"
+     },
+     {
+      "path": "models/g63/preview/spin_30.jpg",
+      "size": 66488,
+      "sha256": "413eee6733560189b221694cf53b356ee962d6fb1ef7e9886f5f6fafab84ba85"
+     },
+     {
+      "path": "models/g63/preview/spin_31.jpg",
+      "size": 63260,
+      "sha256": "8737c40feb777c31c9a3f6b5bc004ceb3b4d2bca3167021cf0e61fc35a71f4ba"
+     },
+     {
+      "path": "models/g63/preview/spin_32.jpg",
+      "size": 59924,
+      "sha256": "e68f567aba24ca2dd3dd0c8f13f44ff348c12993d9aa93b2817c1c7e52622a94"
+     },
+     {
+      "path": "models/g63/preview/spin_33.jpg",
+      "size": 59818,
+      "sha256": "6aa736f9e8054f99ee169a521d739aec7a88b62ff45c99db0d6b96b3cdae5f0e"
+     },
+     {
+      "path": "models/g63/preview/spin_34.jpg",
+      "size": 61869,
+      "sha256": "f795c623a94761308ddcddbda01a17ce7e2f2ca3805bc86f0b5476fa3f11cc47"
+     },
+     {
+      "path": "models/g63/preview/spin_35.jpg",
+      "size": 64777,
+      "sha256": "8e18e1c71df59997ba2f057dc5349e4823c859cfb61fab6b8dacf8f777d09fe4"
+     }
+    ],
+    "shots": [
+     {
+      "title": "大灯",
+      "path": "models/g63/preview/shot_lights.jpg",
+      "size": 65292,
+      "sha256": "7d7658c9f9e25f168bc640bd6cd72ce2fb0446d4f068c3be4fb232563ce3a8fa"
+     },
+     {
+      "title": "刹车",
+      "path": "models/g63/preview/shot_brake.jpg",
+      "size": 58685,
+      "sha256": "026c40ce51cc471a5371bcf8e7c31f797e73a31bb234f79ad3a5a3eedf088dbd"
+     },
+     {
+      "title": "转向",
+      "path": "models/g63/preview/shot_turn.jpg",
+      "size": 57171,
+      "sha256": "1e412c8c86380d9f5b5dc054d5195b87003aed3ff4ad44cca6370fd7f56ef789"
+     },
+     {
+      "title": "倒车",
+      "path": "models/g63/preview/shot_reverse.jpg",
+      "size": 46901,
+      "sha256": "e67289f482c7b4c33721cf3eb65ee142e7cdd12358705e2e96417d8588c46513"
+     },
+     {
+      "title": "四门开启",
+      "path": "models/g63/preview/shot_doors.jpg",
+      "size": 61965,
+      "sha256": "f92c9a878ded16e940e8ebb287b004e18d6951384fbdbe1fb83660faa999dfa9"
+     },
+     {
+      "title": "前盖与尾门",
+      "path": "models/g63/preview/shot_flaps.jpg",
+      "size": 54394,
+      "sha256": "11e0176b6f9f73edf2555eb90c324486b8d2c4a4f829c82a43815ffac9404657"
+     }
+    ],
+    "tire": {
+     "day": {
+      "path": "models/g63/preview/tire.png",
+      "size": 92896,
+      "sha256": "5687b4a3fdce8146f9051c0c457cd638219d70e57acb8d27b667e245161f8acf"
+     },
+     "night": {
+      "path": "models/g63/preview/tire.png",
+      "size": 92896,
+      "sha256": "5687b4a3fdce8146f9051c0c457cd638219d70e57acb8d27b667e245161f8acf"
+     }
+    }
+   },
+   "download_size": 6174025
+  },
+  {
+   "id": "fxxkevo",
+   "name": "Ferrari FXX-K Evo · 赛车红",
+   "version": "0.2",
+   "author": "BIGGOD",
+   "description": "赛车红车身、深色碳纤维车顶、银色轮圈和红色卡钳。独立纯模型。仅做桌面验证，未测试原厂包或实车。",
+   "changes": "去掉补能资源和四张补能预览图。车身、动画和胎压图不变。仅桌面验证。",
+   "requires": {
+    "cars": [
+     "MODEL_3"
+    ],
+    "base_sha256": [
+     "untested"
+    ]
+   },
+   "root": "models/fxxkevo/resources",
+   "pictures": "models/fxxkevo/preview",
+   "shot_titles": {
+    "shot_doors": "蝶翼门",
+    "shot_flaps": "前盖与后舱"
+   },
+   "files": [
+    {
+     "path": "Ego/3/Model_3.tscn",
+     "size": 44717,
+     "sha256": "14c4b461a537fc9dd0975f587eda0e275ec2ece704f4693fdccad781734579d7"
+    },
+    {
+     "path": "Ego/FXXKEvo/Axle.gd",
+     "size": 497,
+     "sha256": "b0cb5f06f89e50ee902a9733dc485b2e182a862694ebe90678ec56a20562a182"
+    },
+    {
+     "path": "Ego/FXXKEvo/Body.shader",
+     "size": 4407,
+     "sha256": "025d69ce6d858a8513124a13d45281bc56d23d4b0de8ec0f7b380dbbcd276946"
+    },
+    {
+     "path": "Ego/FXXKEvo/Body.tres",
+     "size": 429,
+     "sha256": "f88983ba9dfb1c8282fdb34ea8d96a7d6c75eb09fa63f3100859e25601ff79c0"
+    },
+    {
+     "path": "Ego/FXXKEvo/Brakes_F.tscn",
+     "size": 638,
+     "sha256": "f6311c4f0729036ec475e14289a43585c56d834572b78c829a20d03a5d1fd95b"
+    },
+    {
+     "path": "Ego/FXXKEvo/Brakes_R.tscn",
+     "size": 638,
+     "sha256": "2a286a7f4b346a8159af6a9f6db966646a48d702a6f3c6d426c80c1a9d38eb0e"
+    },
+    {
+     "path": "Ego/FXXKEvo/Glass.shader",
+     "size": 1784,
+     "sha256": "9191a0864daf9533deba4b7f3f80fadcba31a09712347058fc1e44d01566e9d8"
+    },
+    {
+     "path": "Ego/FXXKEvo/Glass.tres",
+     "size": 313,
+     "sha256": "cc260a0eb0881443f8ced9aba4fd36b62472b3a29d6047ee11c1a0ee3ffca765"
+    },
+    {
+     "path": "Ego/FXXKEvo/Glow.shader",
+     "size": 753,
+     "sha256": "832cddc56c2183f3d6e0835b6b4cd5fd5aa798f8a512e3e5b43af0cda82fa4f0"
+    },
+    {
+     "path": "Ego/FXXKEvo/Glow.tres",
+     "size": 191,
+     "sha256": "5a6102a7e0fa5ff73394cbb8ea9a134cd7822e4c061b8174cd093f2a5b291e68"
+    },
+    {
+     "path": "Ego/FXXKEvo/HQ/Contact.stex",
+     "size": 131092,
+     "sha256": "b5887d80d03a7bbb9a0fbd6812b87fc03b766d5409dd812bdf52fe311a9a3807"
+    },
+    {
+     "path": "Ego/FXXKEvo/HQ/Studio.stex",
+     "size": 737300,
+     "sha256": "80836395114fcf7a7227032a8b8fda5b648590bf54b54b7299e8b292cc0efd12"
+    },
+    {
+     "path": "Ego/FXXKEvo/HQ/Twill.stex",
+     "size": 65556,
+     "sha256": "86eb77661deeac89afae6e079e0b8f2699da4716dd6616a166664cf43f7ee82c"
+    },
+    {
+     "path": "Ego/FXXKEvo/Hidden.material",
+     "size": 702,
+     "sha256": "edf40656611189b641066b77504b443d04dc1bbd80c793831cac1117167a0905"
+    },
+    {
+     "path": "Ego/FXXKEvo/Lamp.shader",
+     "size": 734,
+     "sha256": "ca5a38ff811c42b7cc5b02a5c7e1efb83e5594b2c0f9c7a0b4c5c1b9bad61d63"
+    },
+    {
+     "path": "Ego/FXXKEvo/Lamp.tres",
+     "size": 191,
+     "sha256": "0c1dc9fa246fbe5007de811808c1efefa83762c6d2f933a4ce72bea3cd9a61c6"
+    },
+    {
+     "path": "Ego/FXXKEvo/Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Body.mesh",
+     "size": 614166,
+     "sha256": "172157cac767d0ed2e69f34d139a310617b0b5820485d70d67783a2c09465b96"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Body2.mesh",
+     "size": 381053,
+     "sha256": "38659d1241a55de9f50be2e8ec918402d9704404e26ea6a28253e47e3f66e106"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Body3.mesh",
+     "size": 599907,
+     "sha256": "3a51cf986c58585795856cbde0f4d09714caa04656e864b0bf992404503612ff"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Body_Glass.mesh",
+     "size": 21898,
+     "sha256": "6c27c7b545f01d2bdc324f28a09e857cf4e7644b84bc56e8df925d2f133cb727"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/BrakeFL.mesh",
+     "size": 17335,
+     "sha256": "b81cc9b28fa3bc1a899b6b365b9af1c2ca94e0b43554f3f343814004b2aa86d0"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/BrakeFR.mesh",
+     "size": 17460,
+     "sha256": "4b1f8c57c1c2bed337d6e3d9ad534afaf435baf7bf1af9c1cc18c85b2f8d779c"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/BrakeRL.mesh",
+     "size": 17178,
+     "sha256": "ab6692dad94c126b41f1894a3f7ca54a14d99e9847ab7c0523f7f8b1fe3b3371"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/BrakeRR.mesh",
+     "size": 17159,
+     "sha256": "5b2d987725c5f5da02ca53a4ec375a3bdaf36995d80933c4136ed3ba65c7fa53"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/DoorL.mesh",
+     "size": 127753,
+     "sha256": "0abb032349ff99119e877ac7655af6fac39b7ede657d212dfd0531fd26a6cbb7"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/DoorR.mesh",
+     "size": 136050,
+     "sha256": "263f34aead1dbc8b442c3808e8020a5212597e1766e6387d44a5f5dfee7b5c6f"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Drl.mesh",
+     "size": 6524,
+     "sha256": "5b57c93cac2454f99a56b2ccb418b9b3c014cd8dacc7c403939e303e130907d9"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Empty.mesh",
+     "size": 380,
+     "sha256": "e932183c9a84bad4420f12c7ed038de63e898a0c169e5bf804914faebb69a2e8"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/FL.mesh",
+     "size": 243156,
+     "sha256": "69c808d5bfcdf3c7d3b1b330c989df950a89f2c188d71159085ded07568f087f"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/FR.mesh",
+     "size": 243224,
+     "sha256": "d63fe191caa86ca725b50431a8dfbc8f318f084a059257cf511cd9b3ed4e067d"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/FogF.mesh",
+     "size": 4305,
+     "sha256": "04571a6b1ab6a53e313e0c8c1786bef2b68667ff2fdd59dd933e45ae7abacbdd"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/FogR.mesh",
+     "size": 1290,
+     "sha256": "bff52601bdc850345da13e60dbf62b000183bf11364d098eb2064da651ee0e9a"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Ground.mesh",
+     "size": 385,
+     "sha256": "65a704c0d13d7a51b7408a633d01e87fdc418d1b293322700e8adee47b2d746d"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Head.mesh",
+     "size": 10661,
+     "sha256": "d2668fe88beef56226bbdc7457d7ac1107e5de2de7311ba5f9134669c848ff09"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Hood.mesh",
+     "size": 94857,
+     "sha256": "18ecd61861c2dfaec863a3ba7737a66f457bd0f3800a0894d96d9d420553adf3"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/MirrorL.mesh",
+     "size": 12607,
+     "sha256": "7cab1413f7ce9f6881a5aa593d628a39e66cf28d305e6b3b6392b273a9d15d9f"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/MirrorR.mesh",
+     "size": 12478,
+     "sha256": "4c6cab6b1f274c73fd98cd621037f99afa7837032d142bd1c90935f4f689a6f1"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/RL.mesh",
+     "size": 242924,
+     "sha256": "15b1df2111a864e0eb0148434526113f9c873dd4f0aac385416c467518eaa32a"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/RR.mesh",
+     "size": 242672,
+     "sha256": "ac2a8880c9d8f3596333e5d68f6411b8637ea9f4cdea0c4779a993f46ab294c2"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Reverse_L.mesh",
+     "size": 2799,
+     "sha256": "c3bab0197d2db79fe2cd35bd7e43d704ea7641b5704cf4dce4ce28a6f0e98f77"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Reverse_R.mesh",
+     "size": 2777,
+     "sha256": "34088f1ccc691ec2d277d9944d38d8f60e30435784819b0e26914874b6e6a0ab"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/StopAll.mesh",
+     "size": 5041,
+     "sha256": "baf82aefa02b6f03ee00f4a5420f9082acab499e4e97ad87fea94994466829a7"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/StopC.mesh",
+     "size": 1290,
+     "sha256": "0538b239a92b9d61f17264bba90ccb2df450dfb8289808d116f72e42f4f8d298"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Stop_L.mesh",
+     "size": 2816,
+     "sha256": "715a37dba8c8c75dc5c87cfe81f26f3fc1b49ba4511c84ddb52366ea34b09c15"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Stop_R.mesh",
+     "size": 2798,
+     "sha256": "86debd31764c897dbd0f88d2a27f46b855920f1f4128104c73191f655a138066"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Tail.mesh",
+     "size": 4107,
+     "sha256": "7f192d4908f2ae17a5991646a39a0c4a7c0e863a41e87c2b23004964b4ad9e3f"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Trunk.mesh",
+     "size": 129595,
+     "sha256": "b7495a02af2c2c9f9f2cb1fc01d8bd7a1e9492ec3450cb77184bf7c62b4d736c"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/Trunk_Glass.mesh",
+     "size": 12859,
+     "sha256": "2f5873a1a09134067c592ff49bed8136ad7862ed6792f83e262204b17ea868b1"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/TurnF_L.mesh",
+     "size": 4243,
+     "sha256": "0e5b9b57ec75589eb28226e8e9d0030a7d15f30a3f20235488c01a163e2eab3e"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/TurnF_R.mesh",
+     "size": 4204,
+     "sha256": "464f5f81419bbd37f37f7e38f8476683679e6092d54ab145e7779cf47a824c98"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/TurnR_L.mesh",
+     "size": 2830,
+     "sha256": "1099beaa01aaed32ff4888563bf9f9dd485ea41909dd89f0421abcedd5ea0036"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/TurnR_R.mesh",
+     "size": 2806,
+     "sha256": "11c90d14018db6489664b9cb2ce299c45169cfb8ab242cb46daab4aed5064bb9"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/WindowL.mesh",
+     "size": 8935,
+     "sha256": "26746070290755f692219fa3cb81f0f2b2620a0e66c4ef29cd240673521d82d5"
+    },
+    {
+     "path": "Ego/FXXKEvo/Meshes/WindowR.mesh",
+     "size": 8052,
+     "sha256": "f0259356cf791e253a1a8c61e078b75f6204f96549e7f2940a5be581d42c67f5"
+    },
+    {
+     "path": "Ego/FXXKEvo/RearFog.shader",
+     "size": 117,
+     "sha256": "58aec6847c3e290ad6a1263d231061b300cc645d7e5388225d4a54bc56b06351"
+    },
+    {
+     "path": "Ego/FXXKEvo/RearFog.tres",
+     "size": 197,
+     "sha256": "37c247b50ef98e76cd7df8934e829654ecf726dee10255733b6cd19610e085b8"
+    },
+    {
+     "path": "Ego/FXXKEvo/Shadow.shader",
+     "size": 759,
+     "sha256": "3f3dd7d3673e2434b034b6e8cbcfd36ecdcc4341886030345991fd720fce5a4c"
+    },
+    {
+     "path": "Ego/FXXKEvo/Shadow.tres",
+     "size": 317,
+     "sha256": "d0099e6fc4ba86ea3a2e9ffedca006c95b24cb296c0540a468c1539d222fa95e"
+    },
+    {
+     "path": "Ego/FXXKEvo/Wheel.tscn",
+     "size": 1020,
+     "sha256": "acd94ac961903b5afb476f3d762362e9549f478525546c4fce451b5fb37f2372"
+    }
+   ],
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ],
+   "preview": {
+    "spin": [
+     {
+      "path": "models/fxxkevo/preview/spin_00.jpg",
+      "size": 63001,
+      "sha256": "82de3cac0f5ef891527e96493708230ebf65758110aaeecdde9ccec2f00ae898"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_01.jpg",
+      "size": 62423,
+      "sha256": "b5a3415752df2a2eeeda59cd3867706628aafa10a0d4e0de08b8cccc72dd28d5"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_02.jpg",
+      "size": 62065,
+      "sha256": "34949b66adeb61ae2d58724167f17d045c7345cdb80781ceca1372be1b6ea88a"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_03.jpg",
+      "size": 61880,
+      "sha256": "73d77288c7df8bd38c6f8692463578b5f00af4037f22c5901d2f60c4a5ff290b"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_04.jpg",
+      "size": 59576,
+      "sha256": "9bc11bf072e929622f787bffbddde73225ed6be6f1b73b4640d7cb3acb91acbe"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_05.jpg",
+      "size": 57114,
+      "sha256": "84ac622c4485dde99aebd0394acdf15a0b8bc0cf8be2e2a7b4d87fb0d8ba87a6"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_06.jpg",
+      "size": 54983,
+      "sha256": "ad59af8a0933413a0efce37b56a298a833f7bd45f199d78ede536bd4978e2906"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_07.jpg",
+      "size": 54086,
+      "sha256": "60321b5845ad8973518c4b50b46a2ab094922d510581e576d9bf4cf63a7b6aaa"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_08.jpg",
+      "size": 53592,
+      "sha256": "ce6fab0437afd24ba9e7395d2b555b345abbada46fedfcb868a6026b4f4771fa"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_09.jpg",
+      "size": 53813,
+      "sha256": "910e7b2d134a2df8a791346ca6317a6ca1e0237e777ef194668d9b5c16b957f8"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_10.jpg",
+      "size": 55761,
+      "sha256": "21827178c654af93db69daa2c80513935bbc83cef2a254de9af0c885c998b18d"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_11.jpg",
+      "size": 59645,
+      "sha256": "5113fe710f1dc9a7155ac6b0c072207e0fb63e4b0a5bcf722d13e1f46d8f4c89"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_12.jpg",
+      "size": 61968,
+      "sha256": "8e780efbec7abfdd6dc012794be4cee1fe3f0ac599d726c7d7f15f98e20c4948"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_13.jpg",
+      "size": 63396,
+      "sha256": "bb3a50f27df32c50eae33a9b7ea14a72ed70ccd88547b8f5a018002652f1b654"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_14.jpg",
+      "size": 64178,
+      "sha256": "379aadc7d88e262a757d3dec688f5006ccee973129254798ad48ce1a379ee136"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_15.jpg",
+      "size": 63719,
+      "sha256": "dc0ef6ba5ebe177a2d175a5b71506ff718029ae8f77320ac7416ad9cd23eced0"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_16.jpg",
+      "size": 59526,
+      "sha256": "5172504f6ba4564db5a2c4ca1b3db0afbd3fb352221575e1f70bfec94f885a1d"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_17.jpg",
+      "size": 57649,
+      "sha256": "6bc99d0720e95b6024d0577bafdd8c08786c2a3bc13340215fbdbe114cef2a9c"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_18.jpg",
+      "size": 57289,
+      "sha256": "7529953ae7741387c6d68ccc2b1dfa9351ed4e386cfb23694a0e9fac7c390391"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_19.jpg",
+      "size": 55151,
+      "sha256": "08ab55654a5246f55fa742be753c1762733634347a882a5da29efc1aca462a18"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_20.jpg",
+      "size": 55564,
+      "sha256": "7b96cf5acf2d5ca293ed6ef313719cedc926520d34dc68750ab5de200d4814a6"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_21.jpg",
+      "size": 56401,
+      "sha256": "b97eb33759e5ecd1b6575eb13245812878b8ae9bd15259249fe28a12de3b2ee4"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_22.jpg",
+      "size": 57101,
+      "sha256": "8a0d8e5ae94721005f7ffdd121b3fa1e286c45ab817e804a77d8a2eff64ad587"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_23.jpg",
+      "size": 57640,
+      "sha256": "5894e80bbcadd0403c98838fd75e1edd7fdb68bd028692658d41b663e0285e9a"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_24.jpg",
+      "size": 59738,
+      "sha256": "115d2bab88ff1e34b22e50843773cd1c1456ce4c0fd45f34223c87a81f1a6902"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_25.jpg",
+      "size": 61697,
+      "sha256": "ce1e43815e7ec8aaac896252c1f9c2750b20ac9a1bb60c62a107520d4dcac4cc"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_26.jpg",
+      "size": 62600,
+      "sha256": "01b63fa75e11c347520e1909479bcdf34411842548b57083d05422e205c90ccf"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_27.jpg",
+      "size": 61758,
+      "sha256": "7eedc4c18933e39fb86d08b259fc44b54462f6043d2f898a789cae31dfeadc11"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_28.jpg",
+      "size": 60255,
+      "sha256": "cb672c26028f14f376bc53595ce561d837de8958683540ffc677b0fa112efe0d"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_29.jpg",
+      "size": 61126,
+      "sha256": "730bb4fac6ee16517b4413e5c911be5e3d3ccc4f802639254daec7372b4ec931"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_30.jpg",
+      "size": 62874,
+      "sha256": "66cacd1bc834d59bc14bc100344ac5f85f01fd46c308a9cb3dcf5ecbe080088d"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_31.jpg",
+      "size": 62012,
+      "sha256": "704384106c9e3541662ec814aa875adc221caebc8d8bb7a0e59594d8d1ee2443"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_32.jpg",
+      "size": 61529,
+      "sha256": "d8c35707a2a11ee5eac9673c6e3eb09c3bebc629ca472b623280301ca49cadda"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_33.jpg",
+      "size": 60704,
+      "sha256": "832ed6c1e0ddc0f9beffd53a892a900655b55955d887799820b5f4e1d40b558d"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_34.jpg",
+      "size": 59998,
+      "sha256": "4f418a7662514450247c9cc0051370bf5a89a6f4937981be8ee4e454251724d3"
+     },
+     {
+      "path": "models/fxxkevo/preview/spin_35.jpg",
+      "size": 62060,
+      "sha256": "0ccd45bc0fd934f260205433552a7d2a2441626f328960f83918dfe89219edbd"
+     }
+    ],
+    "shots": [
+     {
+      "title": "大灯",
+      "path": "models/fxxkevo/preview/shot_lights.jpg",
+      "size": 63074,
+      "sha256": "bedd5f22292b182c09f2c3c6c860ea0fdd224844004fa02542d78954de63b45b"
+     },
+     {
+      "title": "刹车",
+      "path": "models/fxxkevo/preview/shot_brake.jpg",
+      "size": 58008,
+      "sha256": "a33334011669bb89119c2eafd80652b2a731a3e668667c115fbf29281a3831bc"
+     },
+     {
+      "title": "转向",
+      "path": "models/fxxkevo/preview/shot_turn.jpg",
+      "size": 58342,
+      "sha256": "b413d4389fee7a4e5307775a028d8b45647cdff53bd26567de22ddc093e19eeb"
+     },
+     {
+      "title": "倒车",
+      "path": "models/fxxkevo/preview/shot_reverse.jpg",
+      "size": 58080,
+      "sha256": "ebee1c5b7e4458bfc2b9691d099451b68eec60b96ab3041e9de8548475a27ca7"
+     },
+     {
+      "title": "蝶翼门",
+      "path": "models/fxxkevo/preview/shot_doors.jpg",
+      "size": 56639,
+      "sha256": "a0a054cbe60e7c29ceb99e15bcda53a0fd879dea905ae5bcbcec23ed0e530666"
+     },
+     {
+      "title": "前盖与后舱",
+      "path": "models/fxxkevo/preview/shot_flaps.jpg",
+      "size": 57891,
+      "sha256": "303b76b9808c9ca635383fb6c1385aab3a0c70e14bf5c72d11c71ac566891f92"
+     }
+    ],
+    "tire": {
+     "day": {
+      "path": "models/fxxkevo/preview/tire.png",
+      "size": 154165,
+      "sha256": "fc55525cc613ad30096760490be37f51967100c91895d490c88d174a968d4e8e"
+     },
+     "night": {
+      "path": "models/fxxkevo/preview/tire.png",
+      "size": 154165,
+      "sha256": "fc55525cc613ad30096760490be37f51967100c91895d490c88d174a968d4e8e"
+     }
+    }
+   },
+   "download_size": 5947252
+  },
+  {
+   "id": "fxxkice",
+   "name": "Ferrari FXX-K Evo · 金属冰蓝",
+   "version": "0.3",
+   "author": "BIGGOD",
+   "description": "随视角呈银蓝到深青的金属冰蓝车身，配碳纤维箭形饰面、意大利三色和红色卡钳。独立纯模型。仅做桌面验证，未测试原厂包或实车。",
+   "changes": "去掉补能资源和四张补能预览图。车身、动画和胎压图不变。仅桌面验证。",
+   "requires": {
+    "cars": [
+     "MODEL_3"
+    ],
+    "base_sha256": [
+     "untested"
+    ]
+   },
+   "root": "models/fxxkice/resources",
+   "pictures": "models/fxxkice/preview",
+   "shot_titles": {
+    "shot_doors": "蝶翼门",
+    "shot_flaps": "前盖与后舱"
+   },
+   "files": [
+    {
+     "path": "Ego/3/Model_3.tscn",
+     "size": 44717,
+     "sha256": "97540693ba4c70f57eb8ccc26bce3876d41d4bce992c0cdbb736f251835cb1e1"
+    },
+    {
+     "path": "Ego/FXXKIce/Axle.gd",
+     "size": 497,
+     "sha256": "b0cb5f06f89e50ee902a9733dc485b2e182a862694ebe90678ec56a20562a182"
+    },
+    {
+     "path": "Ego/FXXKIce/Body.shader",
+     "size": 6179,
+     "sha256": "ab046c82dc21424e254bfd775e3f504a075b73f9b335a1ff5308900ffa895167"
+    },
+    {
+     "path": "Ego/FXXKIce/Body.tres",
+     "size": 429,
+     "sha256": "257268e6e1c18b83923efa9d38e36880b8286fd8d8236d85828e4c41e8154fba"
+    },
+    {
+     "path": "Ego/FXXKIce/Brakes_F.tscn",
+     "size": 638,
+     "sha256": "f8101b314acf820fcf1f8a8fcbf74ac0a2cdb28f239e10c88deb0987d7049907"
+    },
+    {
+     "path": "Ego/FXXKIce/Brakes_R.tscn",
+     "size": 638,
+     "sha256": "801847034faba483c757f3e3d32839e33981798465bcf4127a20b687e80f215f"
+    },
+    {
+     "path": "Ego/FXXKIce/Glass.shader",
+     "size": 1784,
+     "sha256": "9191a0864daf9533deba4b7f3f80fadcba31a09712347058fc1e44d01566e9d8"
+    },
+    {
+     "path": "Ego/FXXKIce/Glass.tres",
+     "size": 313,
+     "sha256": "24a8234ec8ab5b5091248e57dfb7585b91214f93dd30294ac3e2642465eccdb2"
+    },
+    {
+     "path": "Ego/FXXKIce/Glow.shader",
+     "size": 753,
+     "sha256": "832cddc56c2183f3d6e0835b6b4cd5fd5aa798f8a512e3e5b43af0cda82fa4f0"
+    },
+    {
+     "path": "Ego/FXXKIce/Glow.tres",
+     "size": 191,
+     "sha256": "a9f351edfdb8611d2d82bb35f7f74fa77e0d7ef721b66d725135b190e10e4dcc"
+    },
+    {
+     "path": "Ego/FXXKIce/HQ/Contact.stex",
+     "size": 131092,
+     "sha256": "b5887d80d03a7bbb9a0fbd6812b87fc03b766d5409dd812bdf52fe311a9a3807"
+    },
+    {
+     "path": "Ego/FXXKIce/HQ/Studio.stex",
+     "size": 737300,
+     "sha256": "80836395114fcf7a7227032a8b8fda5b648590bf54b54b7299e8b292cc0efd12"
+    },
+    {
+     "path": "Ego/FXXKIce/HQ/Twill.stex",
+     "size": 65556,
+     "sha256": "86eb77661deeac89afae6e079e0b8f2699da4716dd6616a166664cf43f7ee82c"
+    },
+    {
+     "path": "Ego/FXXKIce/Hidden.material",
+     "size": 702,
+     "sha256": "edf40656611189b641066b77504b443d04dc1bbd80c793831cac1117167a0905"
+    },
+    {
+     "path": "Ego/FXXKIce/Lamp.shader",
+     "size": 734,
+     "sha256": "ca5a38ff811c42b7cc5b02a5c7e1efb83e5594b2c0f9c7a0b4c5c1b9bad61d63"
+    },
+    {
+     "path": "Ego/FXXKIce/Lamp.tres",
+     "size": 191,
+     "sha256": "bce4f0b90c45d4e64818a5fa2f240662c19a8db302762e6f164bc2c4f97bc2cb"
+    },
+    {
+     "path": "Ego/FXXKIce/Lamps.gd",
+     "size": 981,
+     "sha256": "f2fa7d1556a1b8ddd89cf93bb89b0ada55fe38143896b08de8ec9f8da1d1b592"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Body.mesh",
+     "size": 622850,
+     "sha256": "958c2093e78233decfebcfafa8685b4dfd514ba0a7c41c09f02d07510eb8d0ad"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Body2.mesh",
+     "size": 381053,
+     "sha256": "38659d1241a55de9f50be2e8ec918402d9704404e26ea6a28253e47e3f66e106"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Body3.mesh",
+     "size": 602618,
+     "sha256": "87917cf5aae8daf2d34843ed749f71c7b4534b5581e7d3515906a981d6b68fde"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Body_Glass.mesh",
+     "size": 21898,
+     "sha256": "6c27c7b545f01d2bdc324f28a09e857cf4e7644b84bc56e8df925d2f133cb727"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/BrakeFL.mesh",
+     "size": 17335,
+     "sha256": "b81cc9b28fa3bc1a899b6b365b9af1c2ca94e0b43554f3f343814004b2aa86d0"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/BrakeFR.mesh",
+     "size": 17460,
+     "sha256": "4b1f8c57c1c2bed337d6e3d9ad534afaf435baf7bf1af9c1cc18c85b2f8d779c"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/BrakeRL.mesh",
+     "size": 17178,
+     "sha256": "ab6692dad94c126b41f1894a3f7ca54a14d99e9847ab7c0523f7f8b1fe3b3371"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/BrakeRR.mesh",
+     "size": 17159,
+     "sha256": "5b2d987725c5f5da02ca53a4ec375a3bdaf36995d80933c4136ed3ba65c7fa53"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/DoorL.mesh",
+     "size": 127751,
+     "sha256": "897e0397f0c87b2d8b4e7e4d9db62c94d41c3a21e19f26f05680f6f0bf06f552"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/DoorR.mesh",
+     "size": 136069,
+     "sha256": "7175327760d3ca986de0599000ece7721684403d125b2ff2d1e1b96100ac0110"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Drl.mesh",
+     "size": 6524,
+     "sha256": "5b57c93cac2454f99a56b2ccb418b9b3c014cd8dacc7c403939e303e130907d9"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Empty.mesh",
+     "size": 380,
+     "sha256": "e932183c9a84bad4420f12c7ed038de63e898a0c169e5bf804914faebb69a2e8"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/FL.mesh",
+     "size": 243156,
+     "sha256": "69c808d5bfcdf3c7d3b1b330c989df950a89f2c188d71159085ded07568f087f"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/FR.mesh",
+     "size": 243224,
+     "sha256": "d63fe191caa86ca725b50431a8dfbc8f318f084a059257cf511cd9b3ed4e067d"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/FogF.mesh",
+     "size": 4305,
+     "sha256": "04571a6b1ab6a53e313e0c8c1786bef2b68667ff2fdd59dd933e45ae7abacbdd"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/FogR.mesh",
+     "size": 1290,
+     "sha256": "bff52601bdc850345da13e60dbf62b000183bf11364d098eb2064da651ee0e9a"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Ground.mesh",
+     "size": 385,
+     "sha256": "65a704c0d13d7a51b7408a633d01e87fdc418d1b293322700e8adee47b2d746d"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Head.mesh",
+     "size": 10661,
+     "sha256": "d2668fe88beef56226bbdc7457d7ac1107e5de2de7311ba5f9134669c848ff09"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Hood.mesh",
+     "size": 94787,
+     "sha256": "1c6436d1dcf9817085f179a1fa1ce3a20c3901e0470cb2a77f369bac0ada8f34"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/MirrorL.mesh",
+     "size": 12607,
+     "sha256": "7cab1413f7ce9f6881a5aa593d628a39e66cf28d305e6b3b6392b273a9d15d9f"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/MirrorR.mesh",
+     "size": 12478,
+     "sha256": "4c6cab6b1f274c73fd98cd621037f99afa7837032d142bd1c90935f4f689a6f1"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/RL.mesh",
+     "size": 242924,
+     "sha256": "15b1df2111a864e0eb0148434526113f9c873dd4f0aac385416c467518eaa32a"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/RR.mesh",
+     "size": 242672,
+     "sha256": "ac2a8880c9d8f3596333e5d68f6411b8637ea9f4cdea0c4779a993f46ab294c2"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Reverse_L.mesh",
+     "size": 2799,
+     "sha256": "c3bab0197d2db79fe2cd35bd7e43d704ea7641b5704cf4dce4ce28a6f0e98f77"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Reverse_R.mesh",
+     "size": 2777,
+     "sha256": "34088f1ccc691ec2d277d9944d38d8f60e30435784819b0e26914874b6e6a0ab"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/StopAll.mesh",
+     "size": 5041,
+     "sha256": "baf82aefa02b6f03ee00f4a5420f9082acab499e4e97ad87fea94994466829a7"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/StopC.mesh",
+     "size": 1290,
+     "sha256": "0538b239a92b9d61f17264bba90ccb2df450dfb8289808d116f72e42f4f8d298"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Stop_L.mesh",
+     "size": 2816,
+     "sha256": "715a37dba8c8c75dc5c87cfe81f26f3fc1b49ba4511c84ddb52366ea34b09c15"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Stop_R.mesh",
+     "size": 2798,
+     "sha256": "86debd31764c897dbd0f88d2a27f46b855920f1f4128104c73191f655a138066"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Tail.mesh",
+     "size": 4107,
+     "sha256": "7f192d4908f2ae17a5991646a39a0c4a7c0e863a41e87c2b23004964b4ad9e3f"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Trunk.mesh",
+     "size": 129555,
+     "sha256": "a2e7d7db453f06d0a7d87c1df1b8cb062a53fb96aadc1f8a420450990de4f534"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/Trunk_Glass.mesh",
+     "size": 12859,
+     "sha256": "2f5873a1a09134067c592ff49bed8136ad7862ed6792f83e262204b17ea868b1"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/TurnF_L.mesh",
+     "size": 4243,
+     "sha256": "0e5b9b57ec75589eb28226e8e9d0030a7d15f30a3f20235488c01a163e2eab3e"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/TurnF_R.mesh",
+     "size": 4204,
+     "sha256": "464f5f81419bbd37f37f7e38f8476683679e6092d54ab145e7779cf47a824c98"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/TurnR_L.mesh",
+     "size": 2830,
+     "sha256": "1099beaa01aaed32ff4888563bf9f9dd485ea41909dd89f0421abcedd5ea0036"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/TurnR_R.mesh",
+     "size": 2806,
+     "sha256": "11c90d14018db6489664b9cb2ce299c45169cfb8ab242cb46daab4aed5064bb9"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/WindowL.mesh",
+     "size": 8935,
+     "sha256": "26746070290755f692219fa3cb81f0f2b2620a0e66c4ef29cd240673521d82d5"
+    },
+    {
+     "path": "Ego/FXXKIce/Meshes/WindowR.mesh",
+     "size": 8052,
+     "sha256": "f0259356cf791e253a1a8c61e078b75f6204f96549e7f2940a5be581d42c67f5"
+    },
+    {
+     "path": "Ego/FXXKIce/RearFog.shader",
+     "size": 117,
+     "sha256": "58aec6847c3e290ad6a1263d231061b300cc645d7e5388225d4a54bc56b06351"
+    },
+    {
+     "path": "Ego/FXXKIce/RearFog.tres",
+     "size": 197,
+     "sha256": "a5dd8423cb50b7cb8e46495bbf5bb4c4307e44e15828663c4cf924c48dca99ac"
+    },
+    {
+     "path": "Ego/FXXKIce/Shadow.shader",
+     "size": 759,
+     "sha256": "3f3dd7d3673e2434b034b6e8cbcfd36ecdcc4341886030345991fd720fce5a4c"
+    },
+    {
+     "path": "Ego/FXXKIce/Shadow.tres",
+     "size": 317,
+     "sha256": "5eb1e50c606fa62d1f01c2c0e27d94274f128fc0410ef03dbfa4af05443a9c8b"
+    },
+    {
+     "path": "Ego/FXXKIce/Wheel.tscn",
+     "size": 1020,
+     "sha256": "cf8334220e1ff6537297dccb8c5631fa5fc10f94407151149cb6358ba410b9e1"
+    }
+   ],
+   "needs": [
+    "Ego/3/Chargeport.material",
+    "Ego/3/Headlights_Projection.material",
+    "Ego/3/Objects/Headlights_Projections.obj",
+    "Ego/3/Objects/Stoplights_Projections.obj",
+    "Ego/3/Stoplights_Projection.material",
+    "misc_geom/Plate_Viewport.tscn",
+    "mobile/materials/airflow.material",
+    "mobile/materials/defrost_front.material",
+    "mobile/materials/defrost_rear_3.material",
+    "mobile/scripts/Airflow.gd",
+    "mobile/scripts/DefrostFront.gd",
+    "mobile/scripts/DefrostRear.gd",
+    "mobile/scripts/Marker.gd",
+    "mobile/scripts/Vehicles/Model_3.gd",
+    "scripts/ChargePortLED.gd"
+   ],
+   "preview": {
+    "spin": [
+     {
+      "path": "models/fxxkice/preview/spin_00.jpg",
+      "size": 58507,
+      "sha256": "953931fec751c13903d1ab98eabb42d8c464c7c976223362632cf19de6da20a8"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_01.jpg",
+      "size": 58308,
+      "sha256": "278553d190a78740136066bee45ba8e628d2523aae8a21bb7eb993faf071fbaa"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_02.jpg",
+      "size": 58079,
+      "sha256": "87a39b0297e77b681c897a38c01d16ce1b3724bdedc6f19f28d033c28229c5d9"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_03.jpg",
+      "size": 57256,
+      "sha256": "45a44f21b3f2ddb3f61cdb5c8c4ce5859eb43789614ca7590d88aa0d27f10c6a"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_04.jpg",
+      "size": 55245,
+      "sha256": "4658b10fd9bc574160d2499e420d205e012b0636ae2d8757da2c47274d819148"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_05.jpg",
+      "size": 52910,
+      "sha256": "f185896d1311ad41758fdb3547de73b73fdfabafbf45da544774333b527e6a3a"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_06.jpg",
+      "size": 51303,
+      "sha256": "3d5090d3f5fcf6b59ca230beec3493acdae9acfa23a39e7067693b387de24e33"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_07.jpg",
+      "size": 51066,
+      "sha256": "bd420fe99c66c791a8928ee7d03d9e05573829a8e0d27aaef079df1c371e8427"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_08.jpg",
+      "size": 50891,
+      "sha256": "fe28063fdbc79bbff7a33ad3c2982458bde6e39bf9dd6e6de5d822779b239926"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_09.jpg",
+      "size": 51539,
+      "sha256": "5881b94e26ec312d13813978ae19f5e6c74f24573aadb0575eb26b08b9def38c"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_10.jpg",
+      "size": 52598,
+      "sha256": "e7802cc48a8a1050f91be27bad36353ce6d50cc49f76137d248b8beac399056e"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_11.jpg",
+      "size": 55251,
+      "sha256": "57d99d978f5577f36d78892141a5f52a9b9a76aa8f9ddc37e9dd94f8d1cd7bb6"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_12.jpg",
+      "size": 57111,
+      "sha256": "f1085cf337c2ad973c9d4ed79d2ef1f03bd8a9b5a0f86bc9a75127d83bb24b4d"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_13.jpg",
+      "size": 58878,
+      "sha256": "1b4d9bcad16135e4384c2086b4ea9fbb4c906b2d1170673fa80b2af024021ea1"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_14.jpg",
+      "size": 60140,
+      "sha256": "b3640a0b35d5b2144641dd30ecef069ba86ca44a902c21809928abd42e39a482"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_15.jpg",
+      "size": 59694,
+      "sha256": "0da82d95c8205cd39a33e6ab7285193b345ed2b82e5d52d0165bce7f267f9028"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_16.jpg",
+      "size": 56368,
+      "sha256": "8bee8dc93fb0c28973b9f7899aadad1ef96a68e29f06b615a6b0aaecc4d70ac6"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_17.jpg",
+      "size": 55236,
+      "sha256": "cb3944c3e2f80645e98fc547cc789719cc0a85cc052f80f4e3ad93a070b72b18"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_18.jpg",
+      "size": 54793,
+      "sha256": "ca436d7e21c2294f9887bd76f8c9036b46e59a50823e7301aa56f0f9f93e8f34"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_19.jpg",
+      "size": 52800,
+      "sha256": "f0e5889efc54fd8911aa086ba98926506738bc3231f8422b81f49a08058a914a"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_20.jpg",
+      "size": 52108,
+      "sha256": "ddaa684838fa2dba33f850c0c45ae06633c66fd0d1a25d66e287fe75f4b7d0ae"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_21.jpg",
+      "size": 52668,
+      "sha256": "e5ba5b088a8550f0a6a5af39e3554a7ebf4fccccb4ac804741a9a3f7469c9e06"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_22.jpg",
+      "size": 53249,
+      "sha256": "badc9fab1d5a86b3b673907b6a8bd8811edfa9f94b0fd8d7bfb55ae430ca4dda"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_23.jpg",
+      "size": 53460,
+      "sha256": "63af830ec6ed4e5862a702a8b8b97b12a70de5f3286c60b64d644428efdfdcdc"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_24.jpg",
+      "size": 54772,
+      "sha256": "f0525d85fdb23e7354cadda67876fa9f1834ccd7427aba200508d3803797a138"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_25.jpg",
+      "size": 56234,
+      "sha256": "41f00f874d50b3955829af299e506fb86321ddae5ced3b6c4c0493c0fb02cef0"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_26.jpg",
+      "size": 57316,
+      "sha256": "89a42b0e8a3c4fb816643a5229263129a0976c81061837a3cc835d36802dbd6f"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_27.jpg",
+      "size": 57998,
+      "sha256": "79b764668a5138934429816acb421428173885301e6ec42512140a41d15617b2"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_28.jpg",
+      "size": 58006,
+      "sha256": "070fc7676090ccfe4529266f809997a0dd872d6a43d5569c37c37c7dabb21e9c"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_29.jpg",
+      "size": 58889,
+      "sha256": "d953de4253af6985c35846d99139566298148708f40f3f861aec1e3394c96467"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_30.jpg",
+      "size": 59976,
+      "sha256": "01f2da1fe61bf6b5f79e04b9d28ebf0f9c2c595f717696f3f8ae02af5af02ecb"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_31.jpg",
+      "size": 58982,
+      "sha256": "711d07417c002dca0d7865e4aebd8e045d8e7f8bc20f0562bcb216f145b0afd4"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_32.jpg",
+      "size": 58647,
+      "sha256": "a8e26d23646a46fcf48f5d6af0a3f82362e4a26a08721feac58cd067e9f1e725"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_33.jpg",
+      "size": 58137,
+      "sha256": "1309cbdce60a5a8b8efd6b1807808e7c718850706624041619723c1b7e406473"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_34.jpg",
+      "size": 57189,
+      "sha256": "cbb0ce3f2904e32da7ad5f04ac216915bdde91135f57d31c4cbf1fc3946e0e5e"
+     },
+     {
+      "path": "models/fxxkice/preview/spin_35.jpg",
+      "size": 58419,
+      "sha256": "08108a7d7c8df980f85c9225222d73f0fc5e06d762168dbf6c383adc8a0f68cd"
+     }
+    ],
+    "shots": [
+     {
+      "title": "大灯",
+      "path": "models/fxxkice/preview/shot_lights.jpg",
+      "size": 58709,
+      "sha256": "c46602a4c55462a8ff8da6b7577d66966c7d9e45aa8e900fc473db8aa43110c3"
+     },
+     {
+      "title": "刹车",
+      "path": "models/fxxkice/preview/shot_brake.jpg",
+      "size": 55317,
+      "sha256": "fbdcd9546a61b1498591e780822ab0f251b5221ce173e31f109f4d5f3bc1c07d"
+     },
+     {
+      "title": "转向",
+      "path": "models/fxxkice/preview/shot_turn.jpg",
+      "size": 54546,
+      "sha256": "88e3f37de512ea3b937953959dbcfcdb1a39badc746610df5be3189a026a2ec3"
+     },
+     {
+      "title": "倒车",
+      "path": "models/fxxkice/preview/shot_reverse.jpg",
+      "size": 54880,
+      "sha256": "65d7e53aa1aef12a18302763926f8f75b9369f3a9c455070c32572895afe8fcc"
+     },
+     {
+      "title": "蝶翼门",
+      "path": "models/fxxkice/preview/shot_doors.jpg",
+      "size": 52431,
+      "sha256": "32f537be74999099db4a04e4a5730fac6a7b5b8fe1bf6e12213da7e8cd1f52f6"
+     },
+     {
+      "title": "前盖与后舱",
+      "path": "models/fxxkice/preview/shot_flaps.jpg",
+      "size": 55558,
+      "sha256": "b695c0a1763343e147d05df00a0e57e60f26058798da13606c300a2ef1421b1f"
+     }
+    ],
+    "tire": {
+     "day": {
+      "path": "models/fxxkice/preview/tire.png",
+      "size": 151252,
+      "sha256": "30cc41afdd450884fe13a97d97fb9b3c218959064e089a49223ef6d6e8ac9168"
+     },
+     "night": {
+      "path": "models/fxxkice/preview/tire.png",
+      "size": 151252,
+      "sha256": "30cc41afdd450884fe13a97d97fb9b3c218959064e089a49223ef6d6e8ac9168"
+     }
+    }
+   },
+   "download_size": 5811682
+  }
+ ]
+}

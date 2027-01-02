@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=9 format=2]
+
+[ext_resource path="res://Ego/MissionS/MS_Body.shader" type="Shader" id=1]
+[ext_resource path="res://Ego/MissionS/HQ/Studio.stex" type="StreamTexture" id=2]
+[ext_resource path="res://Ego/MissionS/HQ/Twill.stex" type="StreamTexture" id=3]
+[ext_resource path="res://Ego/MissionS/HQ/Studio1.stex" type="StreamTexture" id=4]
+[ext_resource path="res://Ego/MissionS/HQ/Studio2.stex" type="StreamTexture" id=5]
+[ext_resource path="res://Ego/MissionS/HQ/Studio3.stex" type="StreamTexture" id=6]
+[ext_resource path="res://Ego/MissionS/HQ/Studio4.stex" type="StreamTexture" id=7]
+[ext_resource path="res://Ego/MissionS/HQ/AOMetalRough.stex" type="StreamTexture" id=8]
+
+[resource]
+resource_name = "MS_Body"
+shader = ExtResource( 1 )
+shader_param/studio = ExtResource( 2 )
+shader_param/twill = ExtResource( 3 )
+shader_param/studio1 = ExtResource( 4 )
+shader_param/studio2 = ExtResource( 5 )
+shader_param/studio3 = ExtResource( 6 )
+shader_param/studio4 = ExtResource( 7 )
+shader_param/ao_metal_rough = ExtResource( 8 )

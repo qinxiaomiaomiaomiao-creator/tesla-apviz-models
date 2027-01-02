@@ -1,0 +1,3 @@
+# Only new and replaced files belong here, never a complete package
+*.zip
+__pycache__/

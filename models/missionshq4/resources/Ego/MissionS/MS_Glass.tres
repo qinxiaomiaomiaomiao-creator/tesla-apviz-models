@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=2]
+
+[ext_resource path="res://Ego/MissionS/MS_Glass.shader" type="Shader" id=1]
+[ext_resource path="res://Ego/MissionS/HQ/Studio.stex" type="StreamTexture" id=2]
+[ext_resource path="res://Ego/MissionS/HQ/Studio1.stex" type="StreamTexture" id=3]
+
+[resource]
+resource_name = "MS_Glass"
+shader = ExtResource( 1 )
+shader_param/studio = ExtResource( 2 )
+shader_param/studio1 = ExtResource( 3 )
